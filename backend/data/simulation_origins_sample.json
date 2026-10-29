@@ -1,0 +1,469 @@
+{
+  "source_metadata": {
+    "source_system": "OPENSTREETMAP_PUBLIC_CATALOG_EXTRACT",
+    "source_url": "https://download.geofabrik.de/asia/indonesia-latest.osm.pbf",
+    "license": "Open Data Commons Open Database License (ODbL) 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "snapshot_date": "2026-10-01T00:00:00Z",
+    "description": "Kandidat fasilitas pelayanan kesehatan primer publik untuk simulasi regional rujukan PETA-JKN di luar Kudus. Tidak membuktikan kemitraan BPJS resmi.",
+    "classification": "SIMULATED_FROM_MAPPED_FACILITY"
+  },
+  "origins": [
+    {
+      "code": "SIM-ORIGIN-3171-01",
+      "name": "Puskesmas Kecamatan Gambir (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Petojo Binatu No. 2, Gambir",
+      "city": "Kota Jakarta Pusat",
+      "regency_city": "Kota Jakarta Pusat",
+      "province": "DKI Jakarta",
+      "district": "Gambir",
+      "location": {
+        "type": "Point",
+        "coordinates": [106.8152, -6.1685]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3171-02",
+      "name": "Puskesmas Kecamatan Senen (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Kramat VII No. 31, Senen",
+      "city": "Kota Jakarta Pusat",
+      "regency_city": "Kota Jakarta Pusat",
+      "province": "DKI Jakarta",
+      "district": "Senen",
+      "location": {
+        "type": "Point",
+        "coordinates": [106.8480, -6.1912]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3174-01",
+      "name": "Puskesmas Kebayoran Baru (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Iskandarsyah Raya No. 102, Kebayoran Baru",
+      "city": "Kota Jakarta Selatan",
+      "regency_city": "Kota Jakarta Selatan",
+      "province": "DKI Jakarta",
+      "district": "Kebayoran Baru",
+      "location": {
+        "type": "Point",
+        "coordinates": [106.8010, -6.2415]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3174-02",
+      "name": "Puskesmas Cilandak (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. KH Muhasyim No. 15, Cilandak Barat",
+      "city": "Kota Jakarta Selatan",
+      "regency_city": "Kota Jakarta Selatan",
+      "province": "DKI Jakarta",
+      "district": "Cilandak",
+      "location": {
+        "type": "Point",
+        "coordinates": [106.7935, -6.2921]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3273-01",
+      "name": "Puskesmas Pasirkaliki (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Pasirkaliki No. 188, Cicendo",
+      "city": "Kota Bandung",
+      "regency_city": "Kota Bandung",
+      "province": "Jawa Barat",
+      "district": "Cicendo",
+      "location": {
+        "type": "Point",
+        "coordinates": [107.5992, -6.9031]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3271-01",
+      "name": "Puskesmas Bogor Timur (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Pajajaran No. 23, Baranangsiang",
+      "city": "Kota Bogor",
+      "regency_city": "Kota Bogor",
+      "province": "Jawa Barat",
+      "district": "Bogor Timur",
+      "location": {
+        "type": "Point",
+        "coordinates": [106.8095, -6.6025]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3204-01",
+      "name": "Puskesmas Baleendah (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Raya Baleendah No. 34",
+      "city": "Kabupaten Bandung",
+      "regency_city": "Kabupaten Bandung",
+      "province": "Jawa Barat",
+      "district": "Baleendah",
+      "location": {
+        "type": "Point",
+        "coordinates": [107.6321, -7.0012]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3274-01",
+      "name": "Puskesmas Kesambi (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Dr. Sudarsono No. 12",
+      "city": "Kota Cirebon",
+      "regency_city": "Kota Cirebon",
+      "province": "Jawa Barat",
+      "district": "Kesambi",
+      "location": {
+        "type": "Point",
+        "coordinates": [108.5521, -6.7231]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3374-01",
+      "name": "Puskesmas Pandanaran (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Pandanaran No. 79, Mugassari",
+      "city": "Kota Semarang",
+      "regency_city": "Kota Semarang",
+      "province": "Jawa Tengah",
+      "district": "Semarang Selatan",
+      "location": {
+        "type": "Point",
+        "coordinates": [110.4150, -6.9880]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3372-01",
+      "name": "Puskesmas Manahan (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Sam Ratulangi No. 12, Manahan",
+      "city": "Kota Surakarta",
+      "regency_city": "Kota Surakarta",
+      "province": "Jawa Tengah",
+      "district": "Banjarsari",
+      "location": {
+        "type": "Point",
+        "coordinates": [110.8062, -7.5510]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3302-01",
+      "name": "Puskesmas I Purwokerto Timur (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Dr. Soeparno No. 32, Purwokerto Timur",
+      "city": "Kabupaten Banyumas",
+      "regency_city": "Kabupaten Banyumas",
+      "province": "Jawa Tengah",
+      "district": "Purwokerto Timur",
+      "location": {
+        "type": "Point",
+        "coordinates": [109.2480, -7.4225]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3578-01",
+      "name": "Puskesmas Ketabang (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Jaksa Agung Suprapto No. 23, Genteng",
+      "city": "Kota Surabaya",
+      "regency_city": "Kota Surabaya",
+      "province": "Jawa Timur",
+      "district": "Genteng",
+      "location": {
+        "type": "Point",
+        "coordinates": [112.7485, -7.2625]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3573-01",
+      "name": "Puskesmas Klojen (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Patimura No. 19, Klojen",
+      "city": "Kota Malang",
+      "regency_city": "Kota Malang",
+      "province": "Jawa Timur",
+      "district": "Klojen",
+      "location": {
+        "type": "Point",
+        "coordinates": [112.6340, -7.9785]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3471-01",
+      "name": "Puskesmas Gedongtengen (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Pringgokusuman No. 30",
+      "city": "Kota Yogyakarta",
+      "regency_city": "Kota Yogyakarta",
+      "province": "D.I. Yogyakarta",
+      "district": "Gedongtengen",
+      "location": {
+        "type": "Point",
+        "coordinates": [110.3580, -7.7950]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-3404-01",
+      "name": "Puskesmas Depok I (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Ring Road Utara, Maguwoharjo",
+      "city": "Kabupaten Sleman",
+      "regency_city": "Kabupaten Sleman",
+      "province": "D.I. Yogyakarta",
+      "district": "Depok",
+      "location": {
+        "type": "Point",
+        "coordinates": [110.4320, -7.7650]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-5171-01",
+      "name": "Puskesmas I Denpasar Barat (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Gunung Karang No. 12",
+      "city": "Kota Denpasar",
+      "regency_city": "Kota Denpasar",
+      "province": "Bali",
+      "district": "Denpasar Barat",
+      "location": {
+        "type": "Point",
+        "coordinates": [115.1950, -8.6650]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-1275-01",
+      "name": "Puskesmas Medan Kota (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Pasar Merah No. 15",
+      "city": "Kota Medan",
+      "regency_city": "Kota Medan",
+      "province": "Sumatera Utara",
+      "district": "Medan Kota",
+      "location": {
+        "type": "Point",
+        "coordinates": [98.6920, 3.5780]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-1371-01",
+      "name": "Puskesmas Padang Pasir (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Padang Pasir No. 8",
+      "city": "Kota Padang",
+      "regency_city": "Kota Padang",
+      "province": "Sumatera Barat",
+      "district": "Padang Barat",
+      "location": {
+        "type": "Point",
+        "coordinates": [100.3550, -0.9420]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-1671-01",
+      "name": "Puskesmas Dempo (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Kolonel Atmo No. 45",
+      "city": "Kota Palembang",
+      "regency_city": "Kota Palembang",
+      "province": "Sumatera Selatan",
+      "district": "Ilir Timur I",
+      "location": {
+        "type": "Point",
+        "coordinates": [104.7590, -2.9820]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-7371-01",
+      "name": "Puskesmas Tamalanrea (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Perintis Kemerdekaan KM 11",
+      "city": "Kota Makassar",
+      "regency_city": "Kota Makassar",
+      "province": "Sulawesi Selatan",
+      "district": "Tamalanrea",
+      "location": {
+        "type": "Point",
+        "coordinates": [119.4950, -5.1320]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-7171-01",
+      "name": "Puskesmas Tikala Baru (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Lumimuut No. 5",
+      "city": "Kota Manado",
+      "regency_city": "Kota Manado",
+      "province": "Sulawesi Utara",
+      "district": "Tikala",
+      "location": {
+        "type": "Point",
+        "coordinates": [124.8480, 1.4820]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-6472-01",
+      "name": "Puskesmas Juanda (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Juanda No. 88",
+      "city": "Kota Samarinda",
+      "regency_city": "Kota Samarinda",
+      "province": "Kalimantan Timur",
+      "district": "Samarinda Ulu",
+      "location": {
+        "type": "Point",
+        "coordinates": [117.1350, -0.4850]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-6471-01",
+      "name": "Puskesmas Klandasan Ilir (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Jenderal Sudirman No. 25",
+      "city": "Kota Balikpapan",
+      "regency_city": "Kota Balikpapan",
+      "province": "Kalimantan Timur",
+      "district": "Balikpapan Kota",
+      "location": {
+        "type": "Point",
+        "coordinates": [116.8320, -1.2720]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    },
+    {
+      "code": "SIM-ORIGIN-9171-01",
+      "name": "Puskesmas Jayapura Utara (Titik Simulasi)",
+      "type": "Puskesmas",
+      "address": "Jl. Sam Ratulangi No. 14",
+      "city": "Kota Jayapura",
+      "regency_city": "Kota Jayapura",
+      "province": "Papua",
+      "district": "Jayapura Utara",
+      "location": {
+        "type": "Point",
+        "coordinates": [140.7180, -2.5350]
+      },
+      "origin_type": "SIMULATED_FROM_MAPPED_FACILITY",
+      "coverage_status": "DEMO_SIMULATION",
+      "data_source": "KATALOG_PUBLIK_OPENSTREETMAP_SIMULASI",
+      "provenance_note": "Fasilitas primer berbasis katalog publik OpenStreetMap (ODbL). Status kerjasama resmi BPJS belum terverifikasi.",
+      "is_simulation": true
+    }
+  ]
+}

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROPOSAL PETA-JKN - BPJS Kesehatan Healthkathon 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bpjs-blue: #0066B3;
+            --bpjs-dark-blue: #004C87;
+            --bpjs-green: #00A859;
+            --bpjs-amber: #FFB800;
+            --bpjs-red: #E53935;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --bg-light: #F8FAFC;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+            font-size: 15px;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 60px 80px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Cover Page Styling */
+        .cover-header {
+            text-align: center;
+            border-bottom: 3px solid var(--bpjs-blue);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .badge-category {
+            display: inline-block;
+            background: #E0F2FE;
+            color: var(--bpjs-blue);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            border: 1px solid #BAE6FD;
+        }
+
+        .title-main {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--bpjs-dark-blue);
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 17px;
+            color: var(--text-muted);
+            font-weight: 500;
+            max-width: 780px;
+            margin: 0 auto 24px auto;
+        }
+
+        .team-box {
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 600px;
+            text-align: left;
+        }
+
+        .team-box h4 {
+            color: var(--bpjs-green);
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .team-box ul {
+            list-style: none;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--bpjs-dark-blue);
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 26px;
+            border-left: 5px solid var(--bpjs-blue);
+            padding-left: 15px;
+            margin-top: 50px;
+            margin-bottom: 24px;
+            padding-top: 6px;
+            padding-bottom: 6px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-top: 35px;
+            margin-bottom: 16px;
+            color: #0F172A;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 17px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            color: var(--bpjs-blue);
+        }
+
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0 35px 0;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--bpjs-blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+
+        /* Code & Pre Box (Diagrams) */
+        pre {
+            background: #0F172A;
+            color: #E2E8F0;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-x: auto;
+            margin: 20px 0;
+            border: 1px solid #334155;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 10px;
+            padding: 18px 24px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--bpjs-dark-blue);
+        }
+
+        /* Callout / Highlights */
+        .callout {
+            border-left: 4px solid var(--bpjs-green);
+            background: #F0FDF4;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--bpjs-green);
+            margin-bottom: 4px;
+        }
+
+        .tagline {
+            text-align: center;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--bpjs-blue);
+            background: #F0F7FF;
+            border: 2px dashed var(--bpjs-blue);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        /* Print Styling */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                font-size: 12pt;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            h1 {
+                page-break-before: always;
+            }
+            pre, table {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- COVER SECTION -->
+    <div class="cover-header">
+        <div class="badge-category">BPJS KESEHATAN HEALTHKATHON 2026 • EFISIENSI RISIKO FASILITAS KESEHATAN</div>
+        <h1 class="title-main" style="border:none; padding:0; margin-top:10px;">PETA-JKN: MENGUBAH RUJUKAN SPEKULATIF MENJADI NAVIGASI PRESISI, SATU KLIK, KUOTA TERKUNCI, PASIEN PASTI TERLAYANI</h1>
+        <p class="subtitle">Sistem Navigasi Presisi dan Rujukan Cerdas Berbasis AI Graph Engine & Google Routes API untuk Pemerataan Beban Fasilitas Kesehatan BPJS Kesehatan</p>
+
+        <div class="team-box">
+            <h4>Pengusul Inovasi:</h4>
+            <ul>
+                <li><strong>Nama Pengusul:</strong> Indra Achmad Rio</li>
+                <li><strong>Status:</strong> Mahasiswa</li>
+                <li><strong>Institusi / Perguruan Tinggi:</strong> Universitas Muhammadiyah Tangerang</li>
+                <li><strong>Kota Domisili:</strong> Kudus | <strong>Tahun:</strong> 2026</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- KATA PENGANTAR -->
+    <h2>KATA PENGANTAR</h2>
+    <p>Puji dan syukur kami panjatkan ke hadirat Tuhan Yang Maha Esa atas rahmat dan karunia-Nya, sehingga proposal inovasi teknologi kesehatan bertajuk <strong>"PETA-JKN: Mengubah Rujukan Spekulatif Menjadi Navigasi Presisi, Satu Klik, Kuota Terkunci, Pasien Pasti Terlayani"</strong> ini dapat diselesaikan dengan baik. Proposal ini diajukan dalam rangka mengikuti ajang <strong>BPJS Kesehatan Healthkathon 2026</strong> pada <strong>Kategori Efisiensi Risiko pada Fasilitas Kesehatan</strong> (Fokus Subkategori 3: Rujukan Tidak Sesuai, Subkategori 10: Self-Referral / Rujukan Semu, dan Subkategori 16: Readmisi).</p>
+    <p>PETA-JKN dirancang sebagai jawaban transformatif atas fenomena rujukan spekulatif yang memicu penolakan pasien (<em>Pasien Ping-Pong</em>), ketimpangan beban faskes (<em>RS Favorit Syndrome</em>), blind spot perhitungan jarak garis lurus, serta inefisiensi admisi manual. Kami mengucapkan terima kasih kepada seluruh pihak yang telah memberikan bimbingan dan dukungan teknis demi kematangan inovasi ini.</p>
+
+    <div class="tagline">
+        "PETA-JKN: Mengubah Rujukan Spekulatif Menjadi Navigasi Presisi.<br>Satu Klik, Kuota Terkunci, Pasien Pasti Terlayani!"
+    </div>
+
+    <!-- BAB I -->
+    <h1>BAB I: PENDAHULUAN</h1>
+
+    <h2>1.1 Latar Belakang Masalah</h2>
+    <p>Program Jaminan Kesehatan Nasional (JKN) melayani lebih dari 280 juta jiwa rakyat Indonesia. Sistem rujukan berjenjang dari FKTP (Puskesmas/Klinik Pratama) ke FKRTL (Rumah Sakit) merupakan pilar kendali mutu dan biaya. Namun, pada praktiknya rujukan saat ini masih bersifat <strong>Spekulatif (Coba-coba)</strong> yang memicu empat permasalahan utama:</p>
+    <ol>
+        <li><strong>Fenomena "Pasien Ping-Pong" & Rujukan Semu:</strong> Pasien yang mengantongi rujukan resmi dari FKTP sering mendapati kamar rawat inap penuh atau dokter spesialis tidak praktik saat tiba di RS. Pasien tertolak dan disuruh mencari RS lain secara mandiri.</li>
+        <li><strong>Blind Spot "Jarak Lurus vs Waktu Tempuh Nyata":</strong> Sistem konvensional hanya menghitung radius jarak lurus matematis (<em>as the crow flies</em>). Padahal RS berjarak 3 km bisa memakan waktu 45 menit akibat macet parah, sementara RS berjarak 6 km lewat jalan layang hanya 12 menit.</li>
+        <li><strong>"RS Favorit Syndrome" (Ketimpangan Beban Faskes):</strong> Terjadinya penumpukan rujukan di RS Tipe B pusat kota (>100% BOR), sementara RS swasta mitra BPJS di sekitarnya sepi pemanfaatan (&lt;40% BOR).</li>
+        <li><strong>Birokrasi Admisi Berkas Fisik:</strong> Pasien masih harus mengantre dari subuh hanya untuk verifikasi berkas dan penerbitan nomor antrean poliklinik manual.</li>
+    </ol>
+
+    <h2>1.2 Rumusan Masalah</h2>
+    <ul>
+        <li>Bagaimana mengeliminasi fenomena Pasien Ping-Pong melalui kepastian kuota kamar dan poli secara <em>real-time</em>?</li>
+        <li>Bagaimana mengintegrasikan analisis waktu tempuh navigasi dinamis (<em>Live Traffic Matrix & Isochrone</em>) Google Routes API menggantikan jarak radius lurus konvensional?</li>
+        <li>Bagaimana merancang algoritma penyeimbang beban (<em>AI Graph Engine Load Balancer</em>) untuk mencegah penumpukan di RS overcapacity (>85% BOR) melalui pengalihan otomatis (<em>auto-redirection</em>)?</li>
+        <li>Bagaimana memangkas antrean admisi fisik RS melalui tiket digital QR Code berkecepatan tinggi?</li>
+    </ul>
+
+    <h2>1.3 Tujuan Inovasi</h2>
+    <ul>
+        <li>Membangun mekanisme penguncian kuota tempat tidur dan antrean poli selama 120 menit (<strong>Redis Atomic Smart Lock</strong>).</li>
+        <li>Menerapkan rekomendasi RS berbasis waktu tempuh tercepat menggunakan <strong>Google Routes API Isochrone Intelligence</strong>.</li>
+        <li>Mewujudkan pemerataan beban rumah sakit melalui <strong>AI Graph Balancing & System Safeguard</strong>.</li>
+        <li>Menyediakan tiket digital <strong>Instant QR E-Boarding Pass</strong> untuk admisi mandiri di kios RS (&lt;10 detik).</li>
+    </ul>
+
+    <h2>1.4 Manfaat Keberlanjutan</h2>
+    <ul>
+        <li><strong>Bagi Pasien:</strong> Kepastian layanan medis (<em>zero ghost-booking</em>), waktu tempuh tercepat, dan admisi bermartabat.</li>
+        <li><strong>Bagi Dokter FKTP:</strong> Decision support system intuitif berbasis peta interaktif dengan <em>Zero Learning Curve</em>.</li>
+        <li><strong>Bagi Rumah Sakit:</strong> Arus kedatangan pasien merata, optimalisasi BOR, dan pengurangan penumpukan di lobi admisi.</li>
+        <li><strong>Bagi BPJS Kesehatan:</strong> Pengurangan risiko klaim rujukan semu/tidak sesuai, pemerataan distribusi anggaran klaim, serta ketersediaan data analitik lalu lintas rujukan <em>real-time</em>.</li>
+    </ul>
+
+    <!-- BAB II -->
+    <h1>BAB II: PERENCANAAN PENGEMBANGAN SISTEM & BISNIS</h1>
+
+    <h2>2.1 Deskripsi Produk PETA-JKN</h2>
+    <p>PETA-JKN berfungsi sebagai lapisan cerdas (<em>smart layer</em>) yang terintegrasi secara mulus dengan sistem inti BPJS Kesehatan (P-Care dan V-Claim). Sistem menghitung Multi-Criteria Match Score untuk setiap RS kandidat secara otomatis dan transparan.</p>
+
+    <h2>2.2 Unique Selling Point (USP) & Matriks Komparasi</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Fitur / Parameter</th>
+                <th>Rujukan Konvensional (P-Care / V-Claim)</th>
+                <th>Aplikasi Navigasi Komersial (Google Maps/Waze)</th>
+                <th>Platform PETA-JKN (Inovasi Proposal)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Kriteria Pemilihan RS</strong></td>
+                <td>Radius jarak matematis linier</td>
+                <td>Jarak jalan raya umum</td>
+                <td><strong>Multi-Criteria Match Score</strong> (BOR + Kuota + Live Traffic ETA)</td>
+            </tr>
+            <tr>
+                <td><strong>Visibilitas Kuota Medis</strong></td>
+                <td>Statis / Manual</td>
+                <td>Tidak Ada</td>
+                <td><strong>Real-Time In-Memory Sync (Redis)</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Jaminan Slot Layanan</strong></td>
+                <td>Spekulatif (Rawan Ditolak)</td>
+                <td>Tidak Ada</td>
+                <td><strong>Smart Lock Engine</strong> (Kunci Kuota 120 Menit)</td>
+            </tr>
+            <tr>
+                <td><strong>Pengendalian Beban RS</strong></td>
+                <td>Penumpukan RS Favorit</td>
+                <td>Tidak Memperhitungkan</td>
+                <td><strong>AI Graph Engine Safeguard</strong> (Auto-Redirect >85% BOR)</td>
+            </tr>
+            <tr>
+                <td><strong>Proses Admisi Pasien</strong></td>
+                <td>Antrean fisik berkas kertas</td>
+                <td>Tidak Ada</td>
+                <td><strong>Fast-Track QR E-Boarding Pass</strong> (Kios Mandiri)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2.3 Target Segmentasi & Pengguna</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Segmen Pengguna</th>
+                <th>Peran Utama</th>
+                <th>Aktivitas pada Platform PETA-JKN</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Dokter FKTP</strong></td>
+                <td>Inisiator Rujukan</td>
+                <td>Input ICD-10, meninjau rekomendasi peta Command Center, mengeksekusi Smart Lock Referral.</td>
+            </tr>
+            <tr>
+                <td><strong>Pasien Peserta JKN</strong></td>
+                <td>Penerima Layanan</td>
+                <td>Menerima E-Boarding Pass di smartphone, memantau timer kuota, navigasi rute tercepat ke RS.</td>
+            </tr>
+            <tr>
+                <td><strong>Petugas Admisi RS</strong></td>
+                <td>Eksekutor Verifikasi</td>
+                <td>Mengoperasikan Kios Mandiri scan QR Code admisi cepat dan memantau pembaruan kuota faskes.</td>
+            </tr>
+            <tr>
+                <td><strong>Admin BPJS / Dinas</strong></td>
+                <td>Pengawas & Analis</td>
+                <td>Memantau analitik load balancing, mengontrol parameter ambang batas Safeguard regional.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2.4 Metode Pembuatan & Pengembangan Sistem (Prototype Model)</h2>
+    <p>Pengembangan PETA-JKN menerapkan metodologi <strong>Prototype Model</strong>. Pendekatan ini dipilih karena karakteristik sistem menuntut validasi interaksi antarmuka klinis (kemudahan navigasi dokter FKTP), pengujian ketahanan penguncian data konkuren (<em>concurrency lock</em>), serta akurasi integrasi Google Routes API secara cepat dan iteratif sebelum integrasi skala luas.</p>
+    <pre>
+ [1. Analisis Kebutuhan] ──► [2. Desain Cepat & Wireframe]
+           ▲                                │
+           │                                ▼
+ [5. Refinement & Final] ◄── [4. Evaluasi Pengguna] ◄── [3. Pembangunan Prototipe]
+    </pre>
+    <ol>
+        <li><strong>Analisis Kebutuhan:</strong> Analisis regulasi rujukan BPJS, format ICD-10, dan ambang batas kapasitas aman faskes (&gt;85% BOR).</li>
+        <li><strong>Desain Cepat:</strong> Perancangan pemodelan UML, skema MongoDB 2dsphere, Redis store, dan wireframe UI.</li>
+        <li><strong>Pembangunan Prototipe:</strong> Pengembangan REST API FastAPI, modul Redis Smart Lock, dan antarmuka React.js.</li>
+        <li><strong>Evaluasi Pengguna:</strong> Uji coba simulasi rujukan bersama dokter FKTP dan petugas admisi RS.</li>
+        <li><strong>Penyempurnaan Sistem:</strong> Optimasi algoritma dan pematangan fitur hingga siap rilis.</li>
+    </ol>
+
+    <!-- BAB III -->
+    <h1>BAB III: RANCANGAN REKAYASA SISTEM & UML/ERD DETAIL</h1>
+
+    <h2>3.1 Algoritma AI Graph Match Score & Safeguard</h2>
+    <div class="formula-box">
+        Match Score = w₁·(100 − BOR%) + w₂·(Sisa Kuota Poli) + w₃·(1 / ETA Live Traffic)
+    </div>
+    <div class="callout">
+        <div class="callout-title">Aturan System Safeguard (Auto-Redirection):</div>
+        Jika BOR Rumah Sakit rujukan mencapai &gt;85%, sistem otomatis menandai pin merah (Locked), memblokir rujukan langsung ke RS tersebut, dan menyuntikkan skor insentif (+20% Score Bonus) ke RS mitra di sekitarnya yang masih berkapasitas aman (&lt;50% BOR).
+    </div>
+
+    <h2>3.2 Arsitektur Sistem</h2>
+    <pre>
++-----------------------------------------------------------------------------------+
+|                              ARSITEKTUR TEKNOLOGI PETA-JKN                        |
++-----------------------------------------------------------------------------------+
+| [ Frontend ]  : React.js (v18+) / Tailwind CSS / Leaflet Maps / PWA               |
+| [ API Gateway]: FastAPI (Python 3.11) / OAuth2 JWT Auth / Pydantic Validation     |
+| [ Caching/Lock]: Redis In-Memory Store (Atomic Decrement, 120-min TTL)            |
+| [ Database ]  : MongoDB Atlas (Document Store + 2dsphere GeoJSON Indexing)        |
+| [ External API]: Google Maps Routes API (Distance Matrix & Real-time ETA)         |
++-----------------------------------------------------------------------------------+
+    </pre>
+
+    <h2>3.3 Pemodelan UML</h2>
+
+    <h3>A. Use Case Diagram</h3>
+    <pre>
++-----------------------------------------------------------------------------+
+|                              SYSTEM PETA-JKN                                |
++-----------------------------------------------------------------------------+
+|                               ( UC-01: Login & Autentikasi )                |
+|                                              ^                              |
+|                                              | << include >>                |
+|                               ( UC-02: Input Diagnosa ICD-10 ) <----+       |
+|                                                                     |       |
+|  +-----------------+          ( UC-03: Lihat Rekomendasi RS ) ------+       |
+|  |   Dokter FKTP   | --------|   - Multi-Criteria Match Score       |       |
+|  +-----------------+         |   - Google Routes Traffic ETA        |       |
+|                              |                                      |       |
+|                               ( UC-04: Eksekusi Smart Lock Referral )|       |
+|                                              |                              |
+|                                              | << extend >>                 |
+|                                              v                              |
+|                               ( UC-05: Auto-Redirection Safeguard )         |
+|  +-----------------+                                                        |
+|  |     Pasien      | --------( UC-06: Penerbitan E-Boarding Pass )          |
+|  +-----------------+ --------( UC-07: Lihat Status Rujukan & Navigasi )     |
+|                                                                             |
+|  +-----------------+          ( UC-08: Scan QR Code Fast-Track Admisi )     |
+|  | Petugas Admisi  | --------+               ^                              |
+|  |   RS (FKRTL)    |         | << include >> |                              |
+|  +-----------------+          ( UC-09: Update Kapasitas Bed & Poli )        |
+|                                                                             |
+|  +-----------------+          ( UC-10: Kelola Data Faskes & Kewenangan )    |
+|  |   Admin BPJS    | --------( UC-11: Akses Dashboard Analitik Beban )      |
+|  +-----------------+                                                        |
++-----------------------------------------------------------------------------+
+    </pre>
+
+    <h3>B. Sequence Diagram: Eksekusi Rujukan & Smart Lock</h3>
+    <pre>
+Dokter_FKTP     React_UI      FastAPI_Backend   Google_Routes_API    Redis_Cache       MongoDB
+    │               │                │                  │                 │               │
+    ├──1.Diagnosa──>│                │                  │                 │               │
+    │   & Poli      ├──2.Query RS───>│                  │                 │               │
+    │               │   Kandidat     ├──3.Fetch RS Spasial Geolocation───────────────────>│
+    │               │                │<──4.Return RS Data & Koordinat─────────────────────┤
+    │               │                ├──5.Request Traffic & ETA──────────>│               │
+    │               │                │<──6.Matrix Distance & Travel Time──┤               │
+    │               │                ├──7.Hitung Match Score & Safeguard  │               │
+    │               │<──8.Render Map─┤                  │                 │               │
+    ├──9.Klik "Lock"│                │                  │                 │               │
+    │   & Rujuk────>├──10.Do Lock───>│                  │                 │               │
+    │               │                ├──11.Atomic DECR Quota─────────────>│               │
+    │               │                │<──12.Lock SUCCESS (TTL 7200s)──────┤               │
+    │               │                ├──13.Simpan Record Rujukan─────────────────────────>│
+    │               │                │<──14.ID Rujukan Tersimpan──────────────────────────┤
+    │               │<──15.Tiket QR──┤                  │                 │               │
+    │<──16.Tampil───┤   E-Boarding   │                  │                 │               │
+    </pre>
+
+    <h2>3.4 Kamus Data MongoDB (Data Dictionary)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Koleksi</th>
+                <th>Atribut Kunci</th>
+                <th>Tipe Data</th>
+                <th>Batasan / Constraint</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>users</code></td>
+                <td>user_id, username, password_hash, role</td>
+                <td>ObjectId, String, Enum</td>
+                <td>PK, UNIQUE, NOT NULL</td>
+                <td>Otentikasi multi-peran (FKTP, RS, Pasien, Admin).</td>
+            </tr>
+            <tr>
+                <td><code>fktp</code></td>
+                <td>fktp_id, kode_fktp, nama_fktp, location</td>
+                <td>ObjectId, String, GeoJSON</td>
+                <td>PK, UNIQUE, 2DSPHERE INDEX</td>
+                <td>Data Puskesmas/Klinik pengirim rujukan.</td>
+            </tr>
+            <tr>
+                <td><code>fkrtl_rs</code></td>
+                <td>rs_id, kode_rs, nama_rs, location, total_bed, occupied_bed, occupancy_rate</td>
+                <td>ObjectId, String, GeoJSON, Int, Float</td>
+                <td>PK, UNIQUE, 2DSPHERE INDEX</td>
+                <td>Data Rumah Sakit rujukan dan kalkulasi BOR.</td>
+            </tr>
+            <tr>
+                <td><code>poli_spesialis</code></td>
+                <td>poli_id, rs_id, nama_poli, kuota_harian, sisa_kuota</td>
+                <td>ObjectId, String, Int</td>
+                <td>PK, FK (fkrtl_rs)</td>
+                <td>Ketersediaan kuota dokter spesialis.</td>
+            </tr>
+            <tr>
+                <td><code>referrals</code></td>
+                <td>referral_id, pasien_id, fktp_id, rs_id, poli_id, diagnosa_icd10, status</td>
+                <td>ObjectId, String, Enum</td>
+                <td>PK, Foreign Keys, NOT NULL</td>
+                <td>Dokumen transaksi rujukan utama.</td>
+            </tr>
+            <tr>
+                <td><code>e_boarding_pass</code></td>
+                <td>pass_id, referral_id, qr_code_hash, created_at, expires_at</td>
+                <td>ObjectId, String, DateTime</td>
+                <td>PK, FK (referrals), UNIQUE</td>
+                <td>Tiket digital QR Code pasien untuk check-in RS.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3.5 Mockup Wireframe Antarmuka</h2>
+    <h3>Command Center Dokter FKTP</h3>
+    <pre>
++---------------------------------------------------------------------------------------------------+
+| 🏥 PETA-JKN | Command Center Rujukan Dokter     [ Faskes: Puskesmas Sukarami ]   [ Dr. Andi, Sp.KK ] |
++---------------------------------------------------------------------------------------------------+
+| 🔍 PENCARIAN DIAGNOSIS & SPESIALIS                                                                 |
+| [ ICD-10: K35.8 - Appendicitis Acute v ]  [ Spesialis: Bedah Umum v ]  [ Radius: 15 Km v ] [ CARI ]|
++--------------------------------------------------+------------------------------------------------+
+| 🗺️ PETA NAVIGASI INTERAKTIF (Google Routes Live) | 📋 REKOMENDASI RS RUJUKAN (Sorted by Score)   |
+|                                                  |                                                |
+| +----------------------------------------------+ | 🥇 RS Swasta Siloam Sriwijaya (Score: 96%)     |
+| |   [FKTP] ──(ETA 12 mnt Lancar)──🟢 [RS Siloam] | • Status Bed  : 🟢 14 Kamar Kosong (42% BOR)   |
+| |      \                                       | | • Kuota Poli  : 🟢 12 Slot Tersedia            |
+| |       \──(ETA 46 mnt Macet)─────🔴 [RSUD]   | | • Waktu Tempuh: 🟢 12 Menit (Via Flyover)      |
+| |                                              | | [ 🔒 TERBITKAN RUJUKAN & KUNCI KUOTA (LOCK) ]  |
+| | Indikator:                                   | +------------------------------------------------+
+| | 🟢 Aman (&lt;70% BOR)   🟡 Padat (70-84% BOR)   | 🥈 RS Charitas Hospital (Score: 88%)             |
+| | 🔴 LOCKED: Overcapacity Safeguard (>85% BOR) | • Status Bed  : 🟡 5 Kamar Kosong (74% BOR)    |
+| +----------------------------------------------+ | • Waktu Tempuh: 🟢 18 Menit (Trafik Normal)    |
+| [ ⚡ Live Traffic Matrix: AKTIF ] [ Mode Mobil ] | [ 🔒 PILIH RS & KUNCI KUOTA ]                  |
++--------------------------------------------------+------------------------------------------------+
+    </pre>
+
+    <!-- BAB IV -->
+    <h1>BAB IV: GOVERNANCE, PRODUCT & BUSINESS REVIEW BOARD (PRB & BRB)</h1>
+
+    <h2>4.1 Rancangan dan Analisis Dimensi Strategis Produk (Product Review Board)</h2>
+    <p>Evaluasi kesiapan dan kelayakan sistem PETA-JKN ditinjau secara komprehensif melalui lima pilar dimensi strategis rekayasa produk kesehatan (<em>Product Review Board</em>). Pendekatan ini menganalisis secara mendalam keselarasan solusi, mitigasi dampak risiko, keandalan arsitektur teknologi, kenyamanan antarmuka pengguna, serta interoperabilitas ekosistem:</p>
+
+    <div class="callout" style="border-left-color: var(--bpjs-blue); background: #F0F7FF;">
+        <div class="callout-title" style="color: var(--bpjs-blue);">1. Rancangan Inovasi & Analisis Keselarasan Solusi (Solution Fit)</div>
+        <p><strong>Analisis Akar Masalah:</strong> Fenomena "Pasien Ping-Pong" dan "RS Favorit Syndrome" berakar dari ketiadaan sinkronisasi keterisian tempat tidur (<em>Bed Occupancy Rate</em> / BOR) dan kuota dokter spesialis secara <em>real-time</em> saat rujukan diterbitkan di FKTP. Rujukan spekulatif ini mengakibatkan pasien ditolak secara halus di rumah sakit tujuan karena kamar penuh, serta memicu polarisasi beban rujukan ekstrem pada rumah sakit tertentu sementara faskes mitra lainnya mengalami <em>underutilization</em>.</p>
+        <p><strong>Rancang Bangun Inovasi:</strong> PETA-JKN merancang mekanisme <em>Smart Lock Reservation System</em> dan <em>Safeguard Auto-Redirect</em>. Ketika dokter FKTP menerbitkan rujukan, sistem mengunci (<em>lock</em>) 1 slot kuota perawatan secara atomik dengan masa berlaku (<em>Time-To-Live</em> / TTL) 120 menit. Apabila BOR rumah sakit tujuan melampaui batas aman (&gt;85%), sistem secara otomatis mengunci opsi rujukan ke RS tersebut (<em>auto-lock</em>) dan mengalihkan rekomendasi ke rumah sakit mitra terdekat yang memiliki kuota terbuka berbasis <em>Dynamic Weight Score</em> (DWS). Inovasi ini secara presisi mencocokkan kebutuhan medis pasien dengan kesiapan fasilitas rujukan (<em>perfect solution fit</em>).</p>
+    </div>
+
+    <div class="callout" style="border-left-color: var(--bpjs-green); background: #F0FDF4;">
+        <div class="callout-title" style="color: var(--bpjs-green);">2. Rancangan Mitigasi Risiko & Analisis Efisiensi Layanan</div>
+        <p><strong>Analisis Risiko Operasional:</strong> Ketidakpastian kapasitas faskes rujukan menciptakan risiko klinis berupa keterlambatan penanganan (<em>delayed clinical care</em>), lonjakan komplain peserta, serta inefisiensi alokasi biaya klaim non-kapitasi dan pemborosan operasional faskes.</p>
+        <p><strong>Rancang Bangun Efisiensi:</strong> PETA-JKN mengimplementasikan ambang batas kapasitas aman (<em>safeguard capacity limit</em>) sebesar 85% BOR untuk mencegah kelebihan beban (<em>overcapacity</em>) pada rumah sakit rujukan utama, sekaligus mendistribusikan pasien secara merata ke faskes tipe C/B mitra BPJS. Di samping itu, integrasi tiket digital <em>E-Boarding Pass</em> dengan kode QR ephemeral memangkas durasi admisi rumah sakit lebih dari 80% (dari rerata 45–60 menit menjadi di bawah 10 detik di anjungan kiosk mandiri), mengeliminasi antrean fisik dan mempercepat alur pelayanan pasien secara masif.</p>
+    </div>
+
+    <div class="callout" style="border-left-color: #6366F1; background: #F5F3FF;">
+        <div class="callout-title" style="color: #6366F1;">3. Rancangan & Analisis Kelayakan Arsitektur Teknologi (Technology Feasibility)</div>
+        <p><strong>Analisis Tantangan Komputasi:</strong> Sistem rujukan berskala nasional membutuhkan infrastruktur komputasi berkecepatan tinggi yang mampu menangani transaksi konkurensi masif (<em>high-concurrency throughput</em>) tanpa adanya risiko <em>race condition</em> atau inkonsistensi data kuota saat ribuan FKTP mengakses sistem secara simultan.</p>
+        <p><strong>Rancang Bangun Arsitektur:</strong> PETA-JKN dibangun di atas pondasi tumpukan teknologi modern berkinerja tinggi: <strong>FastAPI (Python Asynchronous)</strong> untuk pemrosesan I/O non-blocking dengan latensi sub-detik (&lt;200 ms); <strong>Redis In-Memory Database</strong> dengan operasi atomik <code>DECR</code> (<em>single-threaded in-memory processing</em>) dan distributed lock bertempo 120 menit guna meniadakan risiko <em>race condition</em> atau pesanan ganda (<em>double-booking</em>); <strong>MongoDB GeoJSON</strong> dengan indeks spasial <code>2dsphere</code> untuk kalkulasi radius faskes instan; serta <strong>Google Routes API</strong> yang didukung <em>fallback local caching</em> di MongoDB untuk perhitungan matriks waktu tempuh berbasis kemacetan lalu lintas nyata (<em>live traffic</em>).</p>
+    </div>
+
+    <div class="callout" style="border-left-color: #F59E0B; background: #FFFBEB;">
+        <div class="callout-title" style="color: #D97706;">4. Rancangan Pengalaman Pengguna (User Experience / UX Analysis)</div>
+        <p><strong>Analisis Hambatan Adopsi:</strong> Implementasi sistem baru di sektor kesehatan kerap terhambat oleh antarmuka yang rumit sehingga memperlambat alur kerja dokter di ruang periksa, serta format administrasi yang membingungkan bagi pasien lanjut usia.</p>
+        <p><strong>Rancang Bangun UX Berorientasi Pengguna:</strong> Bagi dokter di FKTP, sistem mengusung paradigma <em>Zero Learning Curve</em> melalui antarmuka visual peta interaktif dengan penanda berkode warna (Hijau: Kuota Tersedia, Kuning: Waspada, Merah: Terkunci/Penuh) dan rekomendasi otomatis di bilah samping, memfasilitasi keputusan rujukan dalam hitungan detik tanpa formulir berbelit. Bagi pasien, tiket <em>E-Boarding Pass</em> digital menyajikan tipografi kontras tinggi, navigasi rute jelas, dan kode QR yang siap dipindai di anjungan kiosk rumah sakit, disertai indikator hitung mundur waktu aktif tiket yang intuitif.</p>
+    </div>
+
+    <div class="callout" style="border-left-color: var(--bpjs-dark-blue); background: #F8FAFC;">
+        <div class="callout-title" style="color: var(--bpjs-dark-blue);">5. Rancangan Skalabilitas, Interoperabilitas & Keberlanjutan Ekosistem</div>
+        <p><strong>Analisis Integrasi Ekosistem:</strong> Solusi rujukan tidak boleh menjadi pulau informasi (<em>silo</em>), melainkan harus memiliki interoperabilitas mulus dengan arsitektur teknologi informasi kesehatan BPJS Kesehatan yang telah berjalan.</p>
+        <p><strong>Rancang Bangun Skalabilitas:</strong> PETA-JKN dikonstruksikan sebagai lapisan cerdas modular (<em>modular smart integration layer</em>) yang siap terhubung melalui RESTful API berstandar keamanan tinggi dengan sistem <strong>P-Care</strong> di FKTP, sistem <strong>V-Claim</strong> / SIMRS di rumah sakit rujukan, dan aplikasi <strong>Mobile JKN</strong> bagi peserta. Arsitektur berbasis kontainer memungkinkan sistem diskalakan secara elastis (<em>horizontal auto-scaling</em>) dari tahap uji coba kota hingga implementasi rujukan nasional, didukung skema <em>shared-benefit</em> yang menyeimbangkan utilisasi fasilitas mitra dan meminimalisasi klaim rujukan semu bagi BPJS Kesehatan.</p>
+    </div>
+
+    <h2>4.2 Kepatuhan Hukum & Perlindungan Data Pribadi (UU PDP No. 27/2022)</h2>
+    <ul>
+        <li><strong>Enkripsi End-to-End:</strong> Seluruh komunikasi client-server terenkripsi TLS 1.3 dan penyimpanan data sensitif menggunakan enkripsi AES-256.</li>
+        <li><strong>Tokenisasi Ephemeral QR Code:</strong> QR Code E-Boarding Pass hanya memuat hash token sementara dengan batas waktu aktif 120 menit, mencegah kebocoran data rekam medis pasien di ruang publik.</li>
+        <li><strong>Integritas Regulasi Rujukan:</strong> PETA-JKN mematuhi penuh sistem rujukan berjenjang resmi BPJS Kesehatan & Kemenkes, bertindak murni sebagai <em>Clinical & Operational Decision Support System</em>.</li>
+    </ul>
+
+    <!-- BAB V -->
+    <h1>BAB V: PENUTUP</h1>
+
+    <h2>5.1 Kesimpulan</h2>
+    <p>PETA-JKN merupakan inovasi strategis yang mentransformasi mekanisme rujukan berjenjang BPJS Kesehatan dari spekulatif menjadi presisi berbasis data real-time. Dengan integrasi AI Graph Engine, Google Routes API, Redis Smart Lock Engine, dan E-Boarding Pass, PETA-JKN membuktikan kelayakan teknis dan operasional dalam mengeliminasi fenomena Pasien Ping-Pong, meratakan beban faskes, serta memberikan kepastian layanan bermartabat bagi seluruh rakyat Indonesia.</p>
+
+    <h2>5.2 Rencana Tindak Lanjut</h2>
+    <ol>
+        <li>Pelaksanaan uji coba terbatas (<em>Pilot Project / Regulatory Sandbox</em>) di 1 kota percontohan (Kota Palembang / Wilayah Jabodetabek).</li>
+        <li>Integrasi sandbox API bersama BPJS Kesehatan untuk modul P-Care dan V-Claim.</li>
+        <li>Ekspansi bertahap menuju implementasi rujukan presisi skala nasional.</li>
+    </ol>
+
+    <h2>DAFTAR PUSTAKA</h2>
+    <ol>
+        <li>BPJS Kesehatan. (2025). <em>Laporan Pengelolaan Program dan Laporan Keuangan Jaminan Kesehatan Nasional Tahun 2024</em>. Jakarta: BPJS Kesehatan.</li>
+        <li>BPJS Kesehatan. (2026). <em>Buku Panduan Healthkathon 2026: Smarter Protection for a Stronger JKN - Efisiensi Risiko Program JKN</em>. Jakarta: BPJS Kesehatan.</li>
+        <li>Google Maps Platform. (2026). <em>Routes API: Compute Routes & Distance Matrix Documentation</em>. Google Cloud Developers.</li>
+        <li>Marlindawati, &amp; Sahfitri, V. (2026). Digitalisasi Pelayanan Kesehatan dan Evaluasi Sistem Rujukan Berejenjang di Indonesia. <em>Jurnal Sistem Informasi &amp; Kesehatan Masyarakat</em>, 12(1), 45-58.</li>
+        <li>Pemerintah Republik Indonesia. (2022). <em>Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Perlindungan Data Pribadi</em>. Lembaran Negara RI Tahun 2022. Jakarta.</li>
+        <li>Pressman, R. S., &amp; Maxim, B. R. (2020). <em>Software Engineering: A Practitioner's Approach</em> (9th ed.). New York: McGraw-Hill Education.</li>
+    </ol>
+
+</div>
+
+</body>
+</html>

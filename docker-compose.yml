@@ -1,0 +1,78 @@
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: peta_jkn_mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - peta_jkn_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.backend
+    container_name: peta_jkn_backend
+    restart: unless-stopped
+    environment:
+      - APP_NAME=PETA-JKN Backend API
+      - ENVIRONMENT=production
+      - PORT=8009
+      - HOST=0.0.0.0
+      - MONGODB_URI=mongodb://mongo:27017
+      - MONGODB_DB_NAME=peta_jkn_db
+      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY:-}
+      - GOOGLE_ROUTES_SERVER_KEY=${GOOGLE_ROUTES_SERVER_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-flash}
+      - GEMINI_API_TIMEOUT_SECONDS=${GEMINI_API_TIMEOUT_SECONDS:-20}
+      - RESERVATION_TTL_MINUTES=120
+      - SAFEGUARD_BOR_THRESHOLD=85.0
+      - SAFEGUARD_BOR_TARGET=50.0
+      - CORS_ORIGINS=${CORS_ORIGINS:-https://petajkn.com,https://www.petajkn.com}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - peta_jkn_net
+    ports:
+      - "127.0.0.1:8009:8009"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.frontend
+    container_name: peta_jkn_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/healthz"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - peta_jkn_net
+
+networks:
+  peta_jkn_net:
+    driver: bridge
+
+volumes:
+  mongo_data:
+    driver: local

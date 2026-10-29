@@ -1,0 +1,877 @@
+{
+  "source_metadata": {
+    "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+    "source_name": "Sistem Informasi Rumah Sakit (SIRS Online) & BPJS HFIS",
+    "snapshot_date": "2026-10-01T00:00:00Z",
+    "license_status": "PUBLIC_REFERENCE_DATA",
+    "description": "Snapshot sampel direktori faskes rujukan nasional untuk demonstrasi dan evaluasi PETA-JKN."
+  },
+  "facilities": [
+    {
+      "facility_id": "FAC-KEMENKES-3171010",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3171010",
+      "code": "3171010",
+      "name": "RSUPN Dr. Cipto Mangunkusumo",
+      "official_name": "Rumah Sakit Umum Pusat Nasional Dr. Cipto Mangunkusumo",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "DKI Jakarta",
+      "regency_city": "Kota Jakarta Pusat",
+      "district": "Senen",
+      "address": "Jl. Diponegoro No. 71, Kenari, Senen",
+      "phone": "(021) 1500135",
+      "email": "info@rscm.co.id",
+      "coordinates": [
+        106.8458,
+        -6.1972
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-15T08:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3171020",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3171020",
+      "code": "3171020",
+      "name": "RSUD Tarakan",
+      "official_name": "Rumah Sakit Umum Daerah Tarakan Jakarta",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "A",
+      "province": "DKI Jakarta",
+      "regency_city": "Kota Jakarta Pusat",
+      "district": "Gambir",
+      "address": "Jl. Kyai Caringin No. 7, Cideng, Gambir",
+      "phone": "(021) 3842952",
+      "email": "rsudtarakan@jakarta.go.id",
+      "coordinates": [
+        106.8115,
+        -6.1719
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-18T10:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3174011",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3174011",
+      "code": "3174011",
+      "name": "RSUP Fatmawati",
+      "official_name": "Rumah Sakit Umum Pusat Fatmawati",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "DKI Jakarta",
+      "regency_city": "Kota Jakarta Selatan",
+      "district": "Cilandak",
+      "address": "Jl. RS Fatmawati Raya No. 4, Cilandak Barat",
+      "phone": "(021) 7501524",
+      "email": "kontak@rsupfatmawati.id",
+      "coordinates": [
+        106.7951,
+        -6.2942
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-20T04:30:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3174099",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3174099",
+      "code": "3174099",
+      "name": "RS Medistra Jakarta",
+      "official_name": "Rumah Sakit Medistra",
+      "facility_type": "Rumah Sakit Swasta",
+      "hospital_class": "B",
+      "province": "DKI Jakarta",
+      "regency_city": "Kota Jakarta Selatan",
+      "district": "Pancoran",
+      "address": "Jl. Gatot Subroto Kav. 59, Tebet Barat",
+      "phone": "(021) 5210200",
+      "email": "customercare@medistra.com",
+      "coordinates": [
+        106.8377,
+        -6.2398
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "NOT_VERIFIED",
+      "source_updated_at": "2026-08-10T12:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3374011",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3374011",
+      "code": "3374011",
+      "name": "RSUP Dr. Kariadi Semarang",
+      "official_name": "Rumah Sakit Umum Pusat Dr. Kariadi",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "Jawa Tengah",
+      "regency_city": "Kota Semarang",
+      "district": "Semarang Selatan",
+      "address": "Jl. Dr. Sutomo No. 16, Randusari",
+      "phone": "(024) 8413476",
+      "email": "info@rskariadi.co.id",
+      "coordinates": [
+        110.4078,
+        -6.9944
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-22T06:00:00Z",
+      "services": [
+        {
+          "code": "POLI_JANTUNG",
+          "name": "Spesialis Jantung & Pembuluh Darah",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 14:00"
+        },
+        {
+          "code": "POLI_PENYAKIT_DALAM",
+          "name": "Spesialis Penyakit Dalam",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Sabtu 08:00 - 13:00"
+        },
+        {
+          "code": "POLI_BEDAH",
+          "name": "Spesialis Bedah Umum",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 09:00 - 14:00"
+        }
+      ]
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3319011",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3319011",
+      "code": "RS-KDS-01",
+      "name": "RSUD dr. Loekmono Hadi",
+      "official_name": "Rumah Sakit Umum Daerah dr. Loekmono Hadi Kudus",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "B",
+      "province": "Jawa Tengah",
+      "regency_city": "Kabupaten Kudus",
+      "district": "Kota Kudus",
+      "address": "Jl. dr. Lukmonohadi No. 19, Kudus",
+      "phone": "(0291) 431831",
+      "email": "rsudkudus@kuduskab.go.id",
+      "coordinates": [
+        110.8351,
+        -6.8087
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-25T11:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3319022",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3319022",
+      "code": "RS-KDS-02",
+      "name": "RSU 'Aisyiyah Kudus",
+      "official_name": "Rumah Sakit Umum 'Aisyiyah Kudus",
+      "facility_type": "Rumah Sakit Swasta Islam",
+      "hospital_class": "C",
+      "province": "Jawa Tengah",
+      "regency_city": "Kabupaten Kudus",
+      "district": "Kota Kudus",
+      "address": "Jl. H.M. Subchan ZE No. 54, Kudus",
+      "phone": "(0291) 437780",
+      "email": "rsu_aisyiyah@yahoo.com",
+      "coordinates": [
+        110.8475,
+        -6.8142
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-26T09:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3319033",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3319033",
+      "code": "RS-KDS-03",
+      "name": "RS Mardi Rahayu Kudus",
+      "official_name": "Rumah Sakit Kristen Mardi Rahayu Kudus",
+      "facility_type": "Rumah Sakit Swasta",
+      "hospital_class": "B",
+      "province": "Jawa Tengah",
+      "regency_city": "Kabupaten Kudus",
+      "district": "Jati",
+      "address": "Jl. AKBP R. Agil Kusumadya No. 110, Jati",
+      "phone": "(0291) 438234",
+      "email": "rs_mardirahayu@yahoo.com",
+      "coordinates": [
+        110.8385,
+        -6.8211
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-24T14:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3372012",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3372012",
+      "code": "3372012",
+      "name": "RSUD Dr. Moewardi Surakarta",
+      "official_name": "Rumah Sakit Umum Daerah Dr. Moewardi Surakarta",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "A",
+      "province": "Jawa Tengah",
+      "regency_city": "Kota Surakarta",
+      "district": "Jebres",
+      "address": "Jl. Kolonel Sutarto No. 132, Jebres",
+      "phone": "(0271) 634634",
+      "email": "rsmoewardi@jatengprov.go.id",
+      "coordinates": [
+        110.8464,
+        -7.5583
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-19T07:15:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3273011",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3273011",
+      "code": "3273011",
+      "name": "RSUP Dr. Hasan Sadikin Bandung",
+      "official_name": "Rumah Sakit Umum Pusat Dr. Hasan Sadikin Bandung",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "Jawa Barat",
+      "regency_city": "Kota Bandung",
+      "district": "Sukajadi",
+      "address": "Jl. Pasteur No. 38, Pasteur, Sukajadi",
+      "phone": "(022) 2034953",
+      "email": "humas@rshs.or.id",
+      "coordinates": [
+        107.5982,
+        -6.8967
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-21T03:00:00Z",
+      "services": [
+        {
+          "code": "POLI_JANTUNG",
+          "name": "Spesialis Jantung & Pembuluh Darah",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 14:00"
+        },
+        {
+          "code": "POLI_PENYAKIT_DALAM",
+          "name": "Spesialis Penyakit Dalam",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 13:00"
+        },
+        {
+          "code": "POLI_SARAF",
+          "name": "Spesialis Saraf (Neurologi)",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Kamis 08:30 - 12:30"
+        }
+      ]
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3204015",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3204015",
+      "code": "3204015",
+      "name": "RSUD Al-Ihsan Provinsi Jawa Barat",
+      "official_name": "Rumah Sakit Umum Daerah Al-Ihsan",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "B",
+      "province": "Jawa Barat",
+      "regency_city": "Kabupaten Bandung",
+      "district": "Baleendah",
+      "address": "Jl. Ki Astramanggala, Baleendah",
+      "phone": "(022) 5940872",
+      "email": "info@rsudalihsan.id",
+      "coordinates": [
+        107.6256,
+        -7.0019
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-17T09:30:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3578016",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3578016",
+      "code": "3578016",
+      "name": "RSUD Dr. Soetomo Surabaya",
+      "official_name": "Rumah Sakit Umum Daerah Dr. Soetomo",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "A",
+      "province": "Jawa Timur",
+      "regency_city": "Kota Surabaya",
+      "district": "Gubeng",
+      "address": "Jl. Mayjen Prof. Dr. Moestopo No. 6-8, Gubeng",
+      "phone": "(031) 5501078",
+      "email": "kontak@rsuddrsoetomo.jatimprov.go.id",
+      "coordinates": [
+        112.7588,
+        -7.2683
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-23T11:45:00Z",
+      "services": [
+        {
+          "code": "POLI_JANTUNG",
+          "name": "Spesialis Jantung & Pembuluh Darah",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 14:00"
+        },
+        {
+          "code": "POLI_PENYAKIT_DALAM",
+          "name": "Spesialis Penyakit Dalam",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Sabtu 08:00 - 13:00"
+        },
+        {
+          "code": "POLI_ANAK",
+          "name": "Spesialis Anak & Tumbuh Kembang",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 12:00"
+        }
+      ]
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3573012",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3573012",
+      "code": "3573012",
+      "name": "RSUD Dr. Saiful Anwar Malang",
+      "official_name": "Rumah Sakit Umum Daerah Dr. Saiful Anwar Malang",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "A",
+      "province": "Jawa Timur",
+      "regency_city": "Kota Malang",
+      "district": "Klojen",
+      "address": "Jl. Jaksa Agung Suprapto No. 2, Klojen",
+      "phone": "(0341) 362101",
+      "email": "rssa@jatimprov.go.id",
+      "coordinates": [
+        112.6315,
+        -7.9734
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-20T08:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3471014",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3471014",
+      "code": "3471014",
+      "name": "RSUP Dr. Sardjito Yogyakarta",
+      "official_name": "Rumah Sakit Umum Pusat Dr. Sardjito",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "D.I. Yogyakarta",
+      "regency_city": "Kabupaten Sleman",
+      "district": "Mlati",
+      "address": "Jl. Kesehatan No. 1, Sekip, Sinduadi",
+      "phone": "(0274) 631190",
+      "email": "humas@sardjito.co.id",
+      "coordinates": [
+        110.3739,
+        -7.7686
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-27T02:00:00Z",
+      "services": [
+        {
+          "code": "POLI_JANTUNG",
+          "name": "Spesialis Jantung & Pembuluh Darah",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 14:00"
+        },
+        {
+          "code": "POLI_PENYAKIT_DALAM",
+          "name": "Spesialis Penyakit Dalam",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Sabtu 08:00 - 13:00"
+        },
+        {
+          "code": "POLI_MATA",
+          "name": "Spesialis Mata (Oftalmologi)",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:30 - 13:00"
+        }
+      ]
+    },
+    {
+      "facility_id": "FAC-KEMENKES-5171011",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-5171011",
+      "code": "5171011",
+      "name": "RSUP Prof. Dr. I.G.N.G. Ngoerah Denpasar",
+      "official_name": "Rumah Sakit Umum Pusat Prof. Dr. I.G.N.G. Ngoerah",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "Bali",
+      "regency_city": "Kota Denpasar",
+      "district": "Denpasar Barat",
+      "address": "Jl. Diponegoro, Dauh Puri Klod",
+      "phone": "(0361) 227911",
+      "email": "info@sanglahhospitalbali.com",
+      "coordinates": [
+        115.2136,
+        -8.6756
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-24T05:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-1275013",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-1275013",
+      "code": "1275013",
+      "name": "RSUP H. Adam Malik Medan",
+      "official_name": "Rumah Sakit Umum Pusat H. Adam Malik",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "Sumatera Utara",
+      "regency_city": "Kota Medan",
+      "district": "Medan Tuntungan",
+      "address": "Jl. Bunga Lau No. 17, Kemenangan Tani",
+      "phone": "(061) 8364581",
+      "email": "rsupham@dnet.net.id",
+      "coordinates": [
+        98.6083,
+        3.5186
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-26T01:30:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-7371014",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-7371014",
+      "code": "7371014",
+      "name": "RSUP Dr. Wahidin Sudirohusodo Makassar",
+      "official_name": "Rumah Sakit Umum Pusat Dr. Wahidin Sudirohusodo",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "Sulawesi Selatan",
+      "regency_city": "Kota Makassar",
+      "district": "Tamalanrea",
+      "address": "Jl. Perintis Kemerdekaan Km. 11, Tamalanrea",
+      "phone": "(0411) 584677",
+      "email": "tu@rsupwahidin.com",
+      "coordinates": [
+        119.4925,
+        -5.1347
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-25T03:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-6472015",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-6472015",
+      "code": "6472015",
+      "name": "RSUD Abdoel Wahab Sjahranie Samarinda",
+      "official_name": "Rumah Sakit Umum Daerah Abdoel Wahab Sjahranie",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "A",
+      "province": "Kalimantan Timur",
+      "regency_city": "Kota Samarinda",
+      "district": "Samarinda Ulu",
+      "address": "Jl. Palang Merah No. 1, Sidodadi",
+      "phone": "(0541) 738118",
+      "email": "rsudaws@kaltimprov.go.id",
+      "coordinates": [
+        117.1432,
+        -0.4851
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-21T08:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-9171010",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-9171010",
+      "code": "9171010",
+      "name": "RSUD Jayapura",
+      "official_name": "Rumah Sakit Umum Daerah Jayapura",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "B",
+      "province": "Papua",
+      "regency_city": "Kota Jayapura",
+      "district": "Jayapura Selatan",
+      "address": "Jl. Kesehatan No. 1, Dok II, Jayapura",
+      "phone": "(0967) 533616",
+      "email": "rsudjayapura@papua.go.id",
+      "coordinates": [
+        140.7183,
+        -2.5383
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-20T00:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3471012",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3471012",
+      "code": "3471012",
+      "name": "RSUD Kota Yogyakarta",
+      "official_name": "Rumah Sakit Umum Daerah Kota Yogyakarta",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "B",
+      "province": "D.I. Yogyakarta",
+      "regency_city": "Kota Yogyakarta",
+      "district": "Umbulharjo",
+      "address": "Jl. Wirosaban No. 1, Sorosutan, Umbulharjo",
+      "phone": "(0274) 371195",
+      "email": "rsud@jogjakota.go.id",
+      "coordinates": [
+        110.3758,
+        -7.8186
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-24T07:00:00Z",
+      "services": [
+        {
+          "code": "POLI_JANTUNG",
+          "name": "Spesialis Jantung & Pembuluh Darah",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 13:00"
+        },
+        {
+          "code": "POLI_PENYAKIT_DALAM",
+          "name": "Spesialis Penyakit Dalam",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Sabtu 08:00 - 12:00"
+        },
+        {
+          "code": "POLI_BEDAH",
+          "name": "Spesialis Bedah Umum",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 09:00 - 13:00"
+        }
+      ]
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3271016",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3271016",
+      "code": "3271016",
+      "name": "RSUD Kota Bogor",
+      "official_name": "Rumah Sakit Umum Daerah Kota Bogor",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "B",
+      "province": "Jawa Barat",
+      "regency_city": "Kota Bogor",
+      "district": "Bogor Barat",
+      "address": "Jl. Dr. Sumeru No. 120, Menteng, Bogor Barat",
+      "phone": "(0251) 8312292",
+      "email": "rsud@kotabogor.go.id",
+      "coordinates": [
+        106.7725,
+        -6.5862
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-22T08:30:00Z",
+      "services": [
+        {
+          "code": "POLI_PENYAKIT_DALAM",
+          "name": "Spesialis Penyakit Dalam",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Sabtu 08:00 - 12:00"
+        },
+        {
+          "code": "POLI_ANAK",
+          "name": "Spesialis Anak & Tumbuh Kembang",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 12:00"
+        },
+        {
+          "code": "POLI_SARAF",
+          "name": "Spesialis Saraf (Neurologi)",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Kamis 08:30 - 12:00"
+        }
+      ]
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3302015",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3302015",
+      "code": "3302015",
+      "name": "RSUD Prof. Dr. Margono Soekarjo Purwokerto",
+      "official_name": "Rumah Sakit Umum Daerah Prof. Dr. Margono Soekarjo",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "B",
+      "province": "Jawa Tengah",
+      "regency_city": "Kabupaten Banyumas",
+      "district": "Purwokerto Selatan",
+      "address": "Jl. Dr. Gumbreg No. 1, Purwokerto Selatan",
+      "phone": "(0281) 632708",
+      "email": "rsudmargono@jatengprov.go.id",
+      "coordinates": [
+        109.2558,
+        -7.4332
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-21T09:00:00Z",
+      "services": [
+        {
+          "code": "POLI_JANTUNG",
+          "name": "Spesialis Jantung & Pembuluh Darah",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 13:00"
+        },
+        {
+          "code": "POLI_PENYAKIT_DALAM",
+          "name": "Spesialis Penyakit Dalam",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Sabtu 08:00 - 12:00"
+        }
+      ]
+    },
+    {
+      "facility_id": "FAC-KEMENKES-3274016",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-3274016",
+      "code": "3274016",
+      "name": "RSD Gunung Jati Kota Cirebon",
+      "official_name": "Rumah Sakit Daerah Gunung Jati Kota Cirebon",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "B",
+      "province": "Jawa Barat",
+      "regency_city": "Kota Cirebon",
+      "district": "Kesambi",
+      "address": "Jl. Kesambi No. 56, Drajat, Kesambi",
+      "phone": "(0231) 206330",
+      "email": "rsdgunungjati@cirebonkota.go.id",
+      "coordinates": [
+        108.5562,
+        -6.7169
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-19T10:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-1371010",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-1371010",
+      "code": "1371010",
+      "name": "RSUP Dr. M. Djamil Padang",
+      "official_name": "Rumah Sakit Umum Pusat Dr. M. Djamil",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "Sumatera Barat",
+      "regency_city": "Kota Padang",
+      "district": "Padang Timur",
+      "address": "Jl. Perintis Kemerdekaan, Sawahan, Padang Timur",
+      "phone": "(0751) 32372",
+      "email": "rsupmdjamil@kemkes.go.id",
+      "coordinates": [
+        100.3662,
+        -0.9427
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-20T08:00:00Z",
+      "services": [
+        {
+          "code": "POLI_JANTUNG",
+          "name": "Spesialis Jantung & Pembuluh Darah",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 13:00"
+        },
+        {
+          "code": "POLI_PENYAKIT_DALAM",
+          "name": "Spesialis Penyakit Dalam",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 12:00"
+        }
+      ]
+    },
+    {
+      "facility_id": "FAC-KEMENKES-1671011",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-1671011",
+      "code": "1671011",
+      "name": "RSUP Dr. Mohammad Hoesin Palembang",
+      "official_name": "Rumah Sakit Umum Pusat Dr. Mohammad Hoesin",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "Sumatera Selatan",
+      "regency_city": "Kota Palembang",
+      "district": "Kemuning",
+      "address": "Jl. Jend. Sudirman KM 3.5, Sekip Jaya, Kemuning",
+      "phone": "(0711) 354088",
+      "email": "rsmh@kemkes.go.id",
+      "coordinates": [
+        104.7511,
+        -2.9644
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-18T09:00:00Z"
+    },
+    {
+      "facility_id": "FAC-KEMENKES-6471014",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-6471014",
+      "code": "6471014",
+      "name": "RSUD Dr. Kanujoso Djatiwibowo Balikpapan",
+      "official_name": "Rumah Sakit Umum Daerah Dr. Kanujoso Djatiwibowo",
+      "facility_type": "Rumah Sakit Umum Daerah",
+      "hospital_class": "B",
+      "province": "Kalimantan Timur",
+      "regency_city": "Kota Balikpapan",
+      "district": "Balikpapan Utara",
+      "address": "Jl. MT. Haryono No. 656, Batu Ampar, Balikpapan Utara",
+      "phone": "(0542) 873901",
+      "email": "rsuddrkanujoso@kaltimprov.go.id",
+      "coordinates": [
+        116.8722,
+        -1.2291
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-22T04:00:00Z",
+      "services": [
+        {
+          "code": "POLI_BEDAH",
+          "name": "Spesialis Bedah Umum",
+          "doctor_name": "Verifikasi Poliklinik RS",
+          "quota_total": 0,
+          "quota_remaining": 0,
+          "schedule": "Senin - Jumat 08:00 - 12:00"
+        }
+      ]
+    },
+    {
+      "facility_id": "FAC-KEMENKES-7171010",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "SIRS-7171010",
+      "code": "7171010",
+      "name": "RSUP Prof. Dr. R. D. Kandou Manado",
+      "official_name": "Rumah Sakit Umum Pusat Prof. Dr. R. D. Kandou",
+      "facility_type": "Rumah Sakit Umum Pusat",
+      "hospital_class": "A",
+      "province": "Sulawesi Utara",
+      "regency_city": "Kota Manado",
+      "district": "Malalayang",
+      "address": "Jl. Raya Tanawangko No. 56, Malalayang Barat",
+      "phone": "(0431) 8383058",
+      "email": "info@rsupkandou.com",
+      "coordinates": [
+        124.8291,
+        1.4583
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "VERIFIED",
+      "source_updated_at": "2026-09-21T02:00:00Z"
+    },
+    {
+      "facility_id": "FAC-EDGE-OUTOFBOUNDS",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "EDGE-OOB-001",
+      "code": "EDGE-OOB-001",
+      "name": "Klinik Uji Coba Luar Wilayah (Edge Case)",
+      "official_name": "Fasilitas Pengujian Koordinat Out-of-Bounds",
+      "facility_type": "Klinik Pratama",
+      "hospital_class": "D",
+      "province": "Jawa Tengah",
+      "regency_city": "Kabupaten Kudus",
+      "district": "Kota Kudus",
+      "address": "Jl. Pengujian Koordinat Ekstrem",
+      "phone": "-",
+      "email": null,
+      "coordinates": [
+        12.4964,
+        41.9028
+      ],
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "UNKNOWN",
+      "source_updated_at": "2026-10-01T00:00:00Z"
+    },
+    {
+      "facility_id": "FAC-EDGE-NOCOORDS",
+      "source_system": "RS_ONLINE_KEMENKES_PUBLIC_FEED",
+      "source_record_id": "EDGE-NOC-002",
+      "code": "EDGE-NOC-002",
+      "name": "RS Tanpa Titik GPS Terdata (Edge Case)",
+      "official_name": "Fasilitas Pengujian Lokasi Belum Terverifikasi",
+      "facility_type": "Rumah Sakit Umum",
+      "hospital_class": "C",
+      "province": "Jawa Barat",
+      "regency_city": "Kabupaten Bogor",
+      "district": "Cibinong",
+      "address": "Jl. Raya Bogor KM 45, Cibinong",
+      "phone": "-",
+      "email": null,
+      "coordinates": null,
+      "operational_status": "AKTIF",
+      "bpjs_contract_status": "UNKNOWN",
+      "source_updated_at": "2026-10-01T00:00:00Z"
+    }
+  ]
+}

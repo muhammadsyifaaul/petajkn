@@ -1,0 +1,176 @@
+/* InfoButton.css - PETA-JKN Accessible ℹ️ Component */
+
+.peta-info-button-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.peta-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 3px;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.peta-info-btn:hover {
+  color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.peta-info-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.peta-info-icon {
+  flex-shrink: 0;
+}
+
+.peta-info-badge-text {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0 4px;
+  color: #94a3b8;
+}
+
+/* Popover Card */
+.peta-info-popover {
+  position: absolute;
+  z-index: 9999;
+  width: 280px;
+  max-width: 85vw;
+  max-height: 320px;
+  overflow-y: auto;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  padding: 12px 14px;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  text-align: left;
+  animation: petaPopoverFadeIn 0.15s ease-out;
+}
+
+@keyframes petaPopoverFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.peta-info-popover.placement-top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.peta-info-popover.placement-bottom {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.peta-info-popover.placement-left {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.peta-info-popover.placement-right {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Header & Close */
+.peta-info-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.peta-info-popover-title {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.peta-info-popover-close {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.peta-info-popover-close:hover {
+  color: #ffffff;
+  background-color: #334155;
+}
+
+.peta-info-popover-close:focus-visible {
+  outline: 2px solid #38bdf8;
+}
+
+/* Popover Content */
+.peta-info-popover-body {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  word-break: break-word;
+}
+
+.peta-info-popover-body p {
+  margin: 0 0 6px 0;
+}
+
+.peta-info-popover-body p:last-child {
+  margin-bottom: 0;
+}
+
+.peta-info-popover-body ul {
+  margin: 4px 0 6px 16px;
+  padding: 0;
+}
+
+.peta-info-popover-body li {
+  margin-bottom: 3px;
+}
+
+.peta-info-popover-body strong {
+  color: #e2e8f0;
+}
+
+.peta-info-popover-body .info-highlight {
+  color: #38bdf8;
+  font-weight: 600;
+}

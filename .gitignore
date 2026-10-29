@@ -1,0 +1,36 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python caches & virtual environments
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+.pytest_cache/
+*.log
+PETA/
+JKN/.venv/
+
+# Node & Build artifacts
+**/node_modules/
+**/dist/
+frontend/dist/
+
+# Security & Credentials (CRITICAL: Do not commit server keys)
+ssh/
+*.pem
+*.key
+*.pub
+peta_jkn_agent*
+
+# Deployment Archives & Temporary files
+*.tar.gz
+*.zip
+peta-jkn-deploy.tar.gz
+scratch/
+tmp/
+.agents/

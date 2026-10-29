@@ -1,0 +1,167 @@
+================================================================================
+                    PRINSIP SISTEM KERJA PETA-JKN
+         (Precision & Automated Lock Referral System)
+================================================================================
+Target Inovasi : BPJS Kesehatan Healthkathon 2026
+Kategori       : Efisiensi Risiko pada Fasilitas Kesehatan
+Subkategori    : Rujukan Tidak Sesuai (Overcapacity, Bounced Referral, & Pasien Ping-Pong)
+Peran Sistem   : Decision Support System (DSS) / Alat Bantu Telaah Pra-Rujukan Berjenjang
+Dokumen Acuan  : Release V45 (Live Production di https://petajkn.com)
+Tanggal Dibuat : 29 Oktober 2026
+================================================================================
+
+1. RINGKASAN & FILOSOFI DASAR SISTEM
+--------------------------------------------------------------------------------
+PETA-JKN adalah sistem pendukung keputusan (Decision Support System) yang menjembatani
+dokter di Fasilitas Kesehatan Tingkat Pertama (FKTP / Puskesmas / Klinik Pratama)
+dengan Fasilitas Kesehatan Rujukan Tingkat Lanjutan (FKRTL / Rumah Sakit).
+
+Tujuan Utama:
+1. Mengatasi fenomena "RS Favorit Syndrome" (penumpukan rujukan di satu RS tertentu).
+2. Mencegah penolakan pasien akibat fasilitas tujuan overcapacity atau kuota habis.
+3. Menjamin otonomi klinis Dokter Penanggung Jawab Pelayanan (DPJP) tanpa intervensi
+   atau mutasi paksa ke sistem faskes tujuan.
+4. Menegakkan prinsip transparansi data tanpa manipulasi angka fiktif.
+
+
+2. LIMA PILAR PRINSIP KERJA PETA-JKN
+--------------------------------------------------------------------------------
+PILAR 1: OTONOMI KLINIS DPJP (DECISION SUPPORT, BUKAN OTOMATISASI BUTA)
+- Sistem hanya bertindak sebagai alat telaah dan pemberi rekomendasi berbasis data
+  objektif.
+- DPJP tetap memiliki wewenang penuh dalam memilih fasilitas rujukan akhir sesuai
+  indikasi medis pasien.
+- Sistem tidak melakukan mutasi database atau reservasi kamar sepihak ke sistem
+  SIMRS rumah sakit tujuan tanpa persetujuan dan konfirmasi klinis.
+
+PILAR 2: TRANSPARANSI & INTEGRITAS STATUS DATA OPERASIONAL
+Sistem secara jujur membagi dan melabeli status data kapasitas menjadi 4 kategori:
+- LIVE        : Data kapasitas dan lalu lintas waktu nyata yang terverifikasi.
+- SIMULATION  : Data simulasi terstruktur (wilayah percontohan Kabupaten Kudus).
+- STALE       : Data yang telah melewati batas usia pembaruan (kadaluwarsa).
+- UNAVAILABLE : Data operasional faskes nasional yang belum terintegrasi SIMRS/V-Claim
+                (tidak mengarang angka atau fabrikasi data palsu).
+
+PILAR 3: KEPATUHAN PRIVASI PASIEN TINGKAT TINGGI (UU PDP NO. 27/2022)
+- Zero PII (Personally Identifiable Information) pada payload QR Code.
+- Tiket rujukan hanya membawa token acak kriptografis (format: PETA-XXXX-XXXX)
+  yang memiliki masa kedaluwarsa (TTL 120 menit).
+- NIK, Nomor Kartu BPJS, atau nama lengkap pasien TIDAK PERNAH dikodekan ke dalam
+  QR Code atau parameter URL.
+- Basis data server hanya menyimpan hash SHA-256 dari token untuk proses verifikasi.
+
+PILAR 4: ATOMIC SMART LOCK CONCURRENCY (ZERO DOUBLE-BOOKING)
+- Mekanisme reservasi kuota menggunakan operasi atomik kondisional MongoDB:
+  `find_one_and_update({"quota": {"$gt": 0}}, {"$inc": {"quota": -1}})`.
+- Menjamin kuota tidak dapat diperebutkan melebihi batas (Zero Double-Booking /
+  bebas race condition) meski diakses oleh puluhan dokter secara bersamaan.
+
+PILAR 5: ANTI-REPLAY GUARD & VALIDASI ADMISI SEKALI PAKAI
+- Kiosk admisi di rumah sakit memverifikasi tiket secara single-use.
+- Token yang telah digunakan langsung ditandai CHECKED_IN dan tidak dapat digunakan
+  ulang (anti-replay).
+- Sistem otomatis mendeteksi dan menolak pasien jika check-in dilakukan di rumah
+  sakit yang berbeda dari rumah sakit tujuan rujukan.
+
+
+3. ALGORITMA DYNAMIC WEIGHT SCORING (DWS) & SAFEGUARD
+--------------------------------------------------------------------------------
+A. FORMULA DASAR DWS:
+   Score = (0.40 x S_ETA) + (0.35 x S_Quota) + (0.25 x S_BOR)
+
+   Keterangan Bobot:
+   - S_ETA   (40%): Skor jarak tempuh dan waktu tempuh nyata berbasis rute jalan.
+   - S_Quota (35%): Skor ketersediaan sisa kuota antrean poli spesialis tujuan.
+   - S_BOR   (25%): Skor keterisian tempat tidur (makin longgar BOR, skor makin tinggi).
+
+B. ADAPTASI BOBOT BERDASARKAN JENIS RUJUKAN:
+   1. RAWAT JALAN:
+      - Fokus: Sisa Kuota Poli (35%) dan Waktu Tempuh (35%), BOR RS (30%).
+      - Menghindari antrean poliklinik yang telah melampaui kapasitas harian.
+   2. RAWAT INAP:
+      - Fokus: Ketersediaan Tempat Tidur / BOR SIRANAP (60%) dan Jarak/Waktu (40%).
+      - Kuota poli diabaikan; mewajibkan konfirmasi telepon langsung ke pihak RS.
+   3. GAWAT DARURAT / AMBULANS:
+      - Fokus: Kecepatan Akses Darurat / ETA Waktu Tempuh (70%) dan BOR IGD/RS (30%).
+      - Menggunakan titik awal GPS armada ambulans di lapangan (LOKASI_AMBULANS).
+
+C. TRANSPARENT SAFEGUARD LOCK:
+   - Sistem secara otomatis mengunci (LOCK) rekomendasi suatu rumah sakit jika:
+     a) BOR (Bed Occupancy Rate) RS >= 85% (Ambang batas overcapacity aman Kemenkes/WHO).
+     b) Kuota poliklinik spesialis yang dituju = 0 (habis).
+   - Faskes yang terkunci tetap ditampilkan di daftar dengan label peringatan merah
+     "Terkunci Sementara: Risiko Overcapacity", sehingga dokter memahami alasan objektif
+     mengapa faskes tersebut tidak disarankan saat itu.
+
+
+4. SISTEM GEOSPASIAL & NAVIGASI LALU LINTAS (GOOGLE ROUTES V2)
+--------------------------------------------------------------------------------
+1. TRAFFIC-ON-POLYLINE:
+   - Mengambil geometri jalan riil dan interval kecepatan lalu lintas.
+   - Segmentasi warna rute pada peta:
+     * BIRU TENANG (#2563EB) : Kondisi lalu lintas NORMAL (Lancar).
+     * AMBER/KUNING (#D97706): Kondisi lalu lintas SLOW (Ramai).
+     * MERAH (#DC2626)       : Kondisi lalu lintas TRAFFIC_JAM (Padat/Macet).
+2. ANTI-RED BIAS & NO-FALSE-LANCAR:
+   - Rute gawat darurat tidak diwarnai merah seluruhnya hanya karena status darurat.
+   - Jika data rute jalan tidak tersedia (fallback heuristik garis lurus), garis digambar
+     berupa garis putus-putus abu-abu slate (#64748B) dengan label netral:
+     "Trafik Belum Tersedia / Estimasi Jarak Lurus" (bukan badge hijau palsu "Lancar").
+3. AMBULANCE FIELD ORIGIN (LOKASI_AMBULANS):
+   - Titik awal perhitungan rute darurat adalah koordinat GPS kendaraan ambulans,
+     bukan titik gedung FKTP perujuk.
+
+
+5. INTEGRASI SIRANAP KEMENKES RI DUAL-MODE
+--------------------------------------------------------------------------------
+1. MODE A (Simulasi Terstruktur):
+   - Data ketersediaan tempat tidur deterministik per kelas (Kelas I, II, III,
+     ICU, VIP, Isolasi) untuk wilayah uji coba Kudus.
+2. MODE B (Resmi Standby):
+   - Adaptor konektor API resmi SIRANAP Kemenkes yang siap dihubungkan saat izin/MoU
+     tersedia. Dilengkapi Circuit Breaker (CLOSED/OPEN/HALF_OPEN), Rate Limiter,
+     Cache in-memory TTL 15 menit, dan deteksi data basi (>24 jam).
+3. ATURAN ETIKA KLINIS:
+   - Wajib Konfirmasi Telepon: Sistem selalu menyertakan peringatan bahwa data kamar
+     adalah laporan berkala dan mewajibkan petugas mengonfirmasi ketersediaan fisik
+     sebelum pasien diberangkatkan.
+
+
+6. ALUR KERJA SISTEM END-TO-END (6 TAHAP)
+--------------------------------------------------------------------------------
+[TAHAP 1: INPUT RUJUKAN DI PORTAL FKTP]
+ Dokter memilih jenis rujukan (Rawat Jalan / Rawat Inap / Gawat Darurat), faskes
+ perujuk, poli spesialis, dan keluhan klinis pasien.
+
+[TAHAP 2: KALKULASI DWS & EVALUASI SAFEGUARD]
+ Backend memanggil Google Routes v2 dan data kapasitas, menghitung skor DWS,
+ mengecek ambang batas BOR/Kuota, lalu merangking kandidat RS.
+
+[TAHAP 3: TELAAH KLINIS & PENGESAHAN DRAF]
+ Dokter menelaah kartu faskes dan peta rute, mengisi nama DPJP, identitas pasien
+ pseudonim (kepatuhan UU PDP), lalu mengesahkan rujukan.
+
+[TAHAP 4: PENERBITAN E-BOARDING PASS (PATIENT TICKET)]
+ Sistem menerbitkan tiket dengan token acak PETA-XXXX dan QR Code dinamis (TTL 120m).
+ Pasien dapat mengunduh atau mencetak tiket ini.
+
+[TAHAP 5: ADMISI MANDIRI DI KIOSK RUMAH SAKIT]
+ Setibanya di RS rujukan, QR Code dipindai di Kiosk Admisi. Sistem memverifikasi
+ kecocokan RS dan masa berlaku token, lalu mencatat check-in.
+
+[TAHAP 6: AUDIT TRAIL & MONITORING KAPASITAS]
+ Kuota dan BOR diperbarui secara real-time di Capacity Monitor. Seluruh jejak audit
+ tersimpan aman tanpa menyimpan data sensitif pasien.
+
+
+7. ARSITEKTUR TEKNIS & LINGKUNGAN
+--------------------------------------------------------------------------------
+- Backend      : FastAPI (Python 3.11+), Pydantic v2, Motor MongoDB Driver (Port 8009)
+- Frontend     : React 18, Vite, Lucide Icons, Canvas Confetti (Port 5175)
+- Database     : MongoDB 7.0 (database: peta_jkn_db, port: 27017, indeks 2dsphere)
+- Server Prod  : Google Cloud Platform (GCP) Compute Engine, Region asia-southeast1
+- Domain Prod  : https://petajkn.com
+- Isolasi Port : Zero Conflict dengan port 3000, 8000, dan database lokal lainnya.
+================================================================================
+                    AKHIR DOKUMEN PRINSIP SISTEM KERJA
+================================================================================
