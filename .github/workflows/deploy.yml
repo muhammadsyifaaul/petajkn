@@ -1,0 +1,137 @@
+name: PETA-JKN Continuous Deployment (Production GCP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Alasan atau catatan rilis deployment"
+        required: false
+        default: "Manual deployment via GitHub Actions"
+
+jobs:
+  test-and-build:
+    name: Build & Verify Production Bundles
+    runs-on: ubuntu-latest
+    outputs:
+      release_tag: ${{ steps.gen_tag.outputs.tag }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Generate Release Tag
+        id: gen_tag
+        run: echo "tag=$(date +'%Y%m%d%H%M%S')" >> $GITHUB_OUTPUT
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python Dependencies & Test
+        run: |
+          pip install -r backend/requirements.txt pytest httpx
+          PYTHONPATH=backend pytest backend/tests/ -q
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build Frontend Bundle
+        run: |
+          cd frontend
+          npm ci
+          npm run build
+
+      - name: Package Artifacts
+        run: |
+          mkdir -p build_artifacts
+          tar -czf build_artifacts/backend.tar.gz backend/
+          cd frontend/dist && zip -r ../../build_artifacts/frontend-dist.zip . && cd ../..
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-packages-${{ steps.gen_tag.outputs.tag }}
+          path: build_artifacts/
+          retention-days: 7
+
+  deploy-to-gcp:
+    name: Deploy to GCP Compute Engine (34.31.106.19)
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Download Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: production-packages-${{ needs.test-and-build.outputs.release_tag }}
+          path: build_artifacts/
+
+      - name: Set up SSH Private Key
+        env:
+          SSH_KEY: ${{ secrets.GCP_SSH_KEY }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then
+            echo "ERROR: Secret GCP_SSH_KEY belum dikonfigurasi di GitHub Settings -> Secrets!"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+
+      - name: SCP Packages to Server
+        env:
+          HOST: ${{ secrets.GCP_HOST || '34.31.106.19' }}
+          USER: ${{ secrets.GCP_USER || 'solusiagrinusantara' }}
+        run: |
+          scp -o StrictHostKeyChecking=no build_artifacts/backend.tar.gz build_artifacts/frontend-dist.zip ${USER}@${HOST}:/home/${USER}/peta-jkn/
+
+      - name: Execute Zero-Downtime Container Update
+        env:
+          HOST: ${{ secrets.GCP_HOST || '34.31.106.19' }}
+          USER: ${{ secrets.GCP_USER || 'solusiagrinusantara' }}
+          RELEASE_TAG: ${{ needs.test-and-build.outputs.release_tag }}
+        run: |
+          ssh -o StrictHostKeyChecking=no ${USER}@${HOST} << 'EOF'
+            set -e
+            cd /home/solusiagrinusantara/peta-jkn
+
+            echo "=== 1. Backup state saat ini ==="
+            rm -rf backup_backend_last
+            cp -r backend backup_backend_last
+            rm -rf backup_frontend_last
+            cp -r frontend/dist backup_frontend_last
+
+            echo "=== 2. Unpack Backend ==="
+            tar -xzf backend.tar.gz
+            rm -f backend.tar.gz
+
+            echo "=== 3. Unpack Frontend ==="
+            rm -rf frontend/dist/*
+            python3 -c "import zipfile; z = zipfile.ZipFile('frontend-dist.zip'); z.extractall('frontend/dist/'); print('Extracted', len(z.namelist()), 'frontend files')"
+            rm -f frontend-dist.zip
+
+            echo "=== 4. Rebuild & Restart Backend + Frontend (ZERO DB TOUCH) ==="
+            docker compose up -d --no-deps --build backend frontend
+
+            echo "=== 5. Health Check Status ==="
+            sleep 6
+            docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+            curl -s http://127.0.0.1:8009/api/health | grep -q "CONNECTED" && echo "Backend Health: OK (Database Connected)"
+            curl -s -I http://127.0.0.1/healthz | grep -q "200 OK" && echo "Frontend Nginx: OK"
+          EOF
+
+      - name: Verify Live Production (petajkn.com)
+        run: |
+          sleep 3
+          curl -f -s https://petajkn.com/api/health | jq .
+          echo "Production deployment successfully verified at https://petajkn.com"
