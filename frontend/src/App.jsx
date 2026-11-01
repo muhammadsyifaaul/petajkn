@@ -8,6 +8,7 @@ import CapacityMonitor from './components/CapacityMonitor';
 import AssistantChat from './components/AssistantChat';
 import GuidedTour from './components/GuidedTour';
 import CommandBar from './components/CommandBar';
+import Dashboard from './components/Dashboard';
 import { FEATURE_FLAGS } from './config/features';
 
 export default function App() {
@@ -64,6 +65,10 @@ export default function App() {
 
   const handleTabChange = (tab) => {
     if (tab === 'directory' && !FEATURE_FLAGS.ENABLE_NATIONAL_DIRECTORY_TAB) {
+      setActiveTab('doctor');
+      return;
+    }
+    if (tab === 'risk' && !FEATURE_FLAGS.ENABLE_RISK_DASHBOARD_TAB) {
       setActiveTab('doctor');
       return;
     }
@@ -131,6 +136,12 @@ export default function App() {
         <div style={{ display: activeTab === 'capacity' ? 'block' : 'none' }}>
           <CapacityMonitor />
         </div>
+
+        {FEATURE_FLAGS.ENABLE_RISK_DASHBOARD_TAB && (
+          <div style={{ display: activeTab === 'risk' ? 'block' : 'none' }}>
+            <Dashboard />
+          </div>
+        )}
       </main>
 
       {/* App Footer */}

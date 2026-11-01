@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.database import connect_to_mongo, close_mongo_connection
-from app.routers import faskes, referrals, tickets, audit, directory, assistant, siranap
+from app.routers import faskes, referrals, tickets, audit, directory, assistant, siranap, risk_dashboard
 
 logging.basicConfig(
     level=logging.INFO,
@@ -46,6 +46,7 @@ app.include_router(audit.router)
 app.include_router(directory.router)
 app.include_router(assistant.router)
 app.include_router(siranap.router)
+app.include_router(risk_dashboard.router)
 
 @app.get("/")
 async def root():

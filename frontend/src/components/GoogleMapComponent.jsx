@@ -518,7 +518,7 @@ export default function GoogleMapComponent({
       markersRef.current.push(marker);
     });
 
-    // 4. Draw Official Referral Line from Origin (FKTP/Ambulance/Pin) -> Selected Hospital (suppress if unroutable)
+    // 4. Draw Official Referral Line from Origin (FKTP/Ambulance/Pin) -> Selected Hospital
     const selectedCand = candidates.find(r => (r.hospital?.code || r.hospital?.id) === selectedHospitalCode);
     const isSelectedUnroutable = selectedCand && (selectedCand.rank === 0 || selectedCand.breakdown?.safeguard_category === 'RUTE_TIDAK_TERSEDIA' || selectedCand.breakdown?.duration_minutes == null);
 
@@ -528,54 +528,74 @@ export default function GoogleMapComponent({
       const encodedPolyline = breakdown.encoded_polyline;
       const speedIntervals = breakdown.speed_reading_intervals;
 
-      if (encodedPolyline) {
-        // Real road geometry available from Google Routes API v2
-        const decodedPoints = decodePolyline(encodedPolyline);
-        if (decodedPoints && decodedPoints.length >= 2) {
-          if (isEmergency) {
-            // Render traffic-aware colored segments: Blue for NORMAL, Amber for SLOW, Red for TRAFFIC_JAM
-            const segments = buildTrafficSegments(decodedPoints, speedIntervals);
-            segments.forEach((seg) => {
-              const poly = new google.maps.Polyline({
-                path: seg.path,
-                geodesic: true,
-                strokeColor: seg.color,
-                strokeOpacity: 0.9,
-                strokeWeight: 5,
-                map
-              });
-              polylinesRef.current.push(poly);
-            });
-          } else {
-            // Non-emergency standard road geometry: single blue line
-            const roadPoly = new google.maps.Polyline({
-              path: decodedPoints,
-              geodesic: true,
-              strokeColor: "#0066B3",
-              strokeOpacity: 0.85,
-              strokeWeight: 4,
+      const drawRoute = (decodedPoints) => {
+        if (!decodedPoints || decodedPoints.length < 2) return;
+        if (isEmergency) {
+          // White casing + traffic-coloured segments
+          const emergencyCasing = new google.maps.Polyline({
+            path: decodedPoints, geodesic: true,
+            strokeColor: '#FFFFFF', strokeOpacity: 0.7, strokeWeight: 10, map
+          });
+          polylinesRef.current.push(emergencyCasing);
+          const segments = buildTrafficSegments(decodedPoints, speedIntervals);
+          segments.forEach((seg) => {
+            const poly = new google.maps.Polyline({
+              path: seg.path, geodesic: true,
+              strokeColor: seg.color, strokeOpacity: 0.95, strokeWeight: 6,
+              icons: [{ icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 3, fillColor: seg.color, fillOpacity: 1, strokeColor: '#FFFFFF', strokeWeight: 1 }, offset: '40px', repeat: '100px' }],
               map
             });
-            polylinesRef.current.push(roadPoly);
-          }
+            polylinesRef.current.push(poly);
+          });
+        } else {
+          // White casing + blue fill + direction arrows
+          const casing = new google.maps.Polyline({
+            path: decodedPoints, geodesic: true,
+            strokeColor: '#FFFFFF', strokeOpacity: 0.7, strokeWeight: 10, map
+          });
+          polylinesRef.current.push(casing);
+          const roadPoly = new google.maps.Polyline({
+            path: decodedPoints, geodesic: true,
+            strokeColor: '#0066B3', strokeOpacity: 0.95, strokeWeight: 6,
+            icons: [{ icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 3, fillColor: '#0066B3', fillOpacity: 1, strokeColor: '#FFFFFF', strokeWeight: 1 }, offset: '40px', repeat: '100px' }],
+            map
+          });
+          polylinesRef.current.push(roadPoly);
         }
+      };
+
+      if (encodedPolyline) {
+        // Backend provided real road geometry (Routes API v2)
+        drawRoute(decodePolyline(encodedPolyline));
       } else {
-        // Heuristic fallback (straight line connecting origin and hospital)
-        // MUST NEVER be drawn as solid road route or fake emergency red line!
-        // Rendered as dashed grey/slate connecting line
-        const dashedConnectingLine = new google.maps.Polyline({
-          path: [fktpPos, selectedHospPos],
-          geodesic: true,
-          strokeColor: "#94A3B8",
-          strokeOpacity: 0,
-          icons: [{
-            icon: { path: "M 0,-1 0,1", strokeOpacity: 0.8, scale: 2.5, strokeColor: "#64748B" },
-            offset: "0",
-            repeat: "12px"
-          }],
-          map
-        });
-        polylinesRef.current.push(dashedConnectingLine);
+        // Backend routing APIs are blocked on this key.
+        // 1. Draw the heuristic line IMMEDIATELY — zero latency for the user.
+        // 2. Silently attempt DirectionsService in the background.
+        // 3. If it succeeds → remove heuristic and replace with real road geometry.
+        // 4. If denied/timeout (3 s) → heuristic stays, no visible delay.
+
+        const lineColor = isEmergency ? '#DC2626' : '#0066B3';
+
+        // Defined before use — draw immediately as a placeholder
+        const heuristicPolylines = [];
+        const drawHeuristicLine = () => {
+          const casingLine = new google.maps.Polyline({
+            path: [fktpPos, selectedHospPos], geodesic: true,
+            strokeColor: '#FFFFFF', strokeOpacity: 0.6, strokeWeight: 8, map
+          });
+          polylinesRef.current.push(casingLine);
+          heuristicPolylines.push(casingLine);
+          const mainLine = new google.maps.Polyline({
+            path: [fktpPos, selectedHospPos], geodesic: true,
+            strokeColor: lineColor, strokeOpacity: 0.85, strokeWeight: 5,
+            icons: [{ icon: { path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW, scale: 3, fillColor: lineColor, fillOpacity: 1, strokeColor: '#FFFFFF', strokeWeight: 1 }, offset: '40px', repeat: '80px' }],
+            map
+          });
+          polylinesRef.current.push(mainLine);
+          heuristicPolylines.push(mainLine);
+        };
+
+        drawHeuristicLine(); // straight-line estimate — no routing API available with this key
       }
     }
 

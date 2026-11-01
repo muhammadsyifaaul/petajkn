@@ -306,7 +306,87 @@ async def calculate_route_details(
             traffic_segment_summary=seg_summary
         )
 
-    # 2. Try Legacy Distance Matrix API
+    # 2. Try Google Directions API (widely available, returns encoded_polyline)
+    directions_url = "https://maps.googleapis.com/maps/api/directions/json"
+    directions_params = {
+        "origin": f"{origin_lat},{origin_lng}",
+        "destination": f"{dest_lat},{dest_lng}",
+        "mode": "driving",
+        "departure_time": "now",
+        "traffic_model": "best_guess",
+        "key": api_key
+    }
+
+    def _fetch_directions_api():
+        try:
+            resp = requests.get(directions_url, params=directions_params, timeout=4.0)
+            if resp.status_code == 200:
+                data = resp.json()
+                if data.get("status") == "OK" and data.get("routes"):
+                    route = data["routes"][0]
+                    leg = route["legs"][0]
+                    meters = leg["distance"]["value"]
+                    static_seconds = leg["duration"]["value"]
+                    has_traffic = "duration_in_traffic" in leg
+                    dur_seconds = leg.get("duration_in_traffic", leg["duration"])["value"]
+
+                    road_km = round(meters / 1000.0, 1)
+                    duration_mins = round(dur_seconds / 60.0, 1)
+                    baseline_mins = round(static_seconds / 60.0, 1)
+                    delay_seconds = max(0, dur_seconds - static_seconds)
+                    delay_mins = round(delay_seconds / 60.0, 1)
+
+                    ratio = dur_seconds / max(1, static_seconds)
+                    if ratio >= 1.25 and delay_mins >= 3.0:
+                        traffic_status = "PADAT"
+                    elif ratio >= 1.10 and delay_mins >= 1.5:
+                        traffic_status = "RAMAI_LANCAR"
+                    else:
+                        traffic_status = "LANCAR"
+
+                    # overview_polyline covers the entire route — this is what the map draws
+                    encoded_polyline = route.get("overview_polyline", {}).get("points")
+                    prov = "LIVE_TRAFFIC_ESTIMATE" if has_traffic else "NON_TRAFFIC_ROUTE_ESTIMATE"
+                    return road_km, duration_mins, baseline_mins, delay_mins, traffic_status, "GOOGLE_DIRECTIONS_API", prov, encoded_polyline
+        except Exception as e:
+            logger.debug(f"Directions API attempt exception: {e}")
+        return None
+
+    directions_res = await asyncio.to_thread(_fetch_directions_api)
+    if directions_res:
+        road_km, dur_mins, baseline_mins, delay_mins, traffic_status, engine, prov, enc_poly = directions_res
+        now_iso = datetime.fromtimestamp(now, tz=timezone.utc).isoformat()
+        _ROUTE_CACHE[cache_key] = CachedRoute(
+            straight_line_km=dist_straight,
+            road_distance_km=road_km,
+            duration_minutes=dur_mins,
+            baseline_duration_minutes=baseline_mins,
+            traffic_delay_minutes=delay_mins,
+            traffic_status=traffic_status,
+            routing_engine=engine,
+            data_provenance=prov,
+            cached_at=now,
+            encoded_polyline=enc_poly,
+            speed_reading_intervals=None,
+            traffic_segment_summary=None
+        )
+        return RouteCalculationResult(
+            straight_line_km=dist_straight,
+            road_distance_km=road_km,
+            duration_minutes=dur_mins,
+            traffic_status=traffic_status,
+            routing_engine=engine,
+            data_provenance=prov,
+            baseline_duration_minutes=baseline_mins,
+            traffic_delay_minutes=delay_mins,
+            calculated_at=now_iso,
+            cache_age_seconds=0.0,
+            encoded_polyline=enc_poly,
+            speed_reading_intervals=None,
+            traffic_segment_summary=None
+        )
+
+    # 3. Try Legacy Distance Matrix API
     legacy_url = "https://maps.googleapis.com/maps/api/distancematrix/json"
     params = {
         "origins": f"{origin_lat},{origin_lng}",
@@ -383,7 +463,7 @@ async def calculate_route_details(
             traffic_segment_summary=None
         )
 
-    # 3. Graceful Fallback to Geometric Heuristic
+    # 4. Graceful Fallback to Geometric Heuristic
     _, road_km, dur_mins, traffic_status, engine = fallback_urban_estimate(origin_lat, origin_lng, dest_lat, dest_lng)
     data_prov = "ROUTE_UNAVAILABLE" if engine == "ROUTE_UNAVAILABLE" else "HEURISTIC_ESTIMATE"
     now_iso = datetime.fromtimestamp(now, tz=timezone.utc).isoformat()
@@ -454,7 +534,8 @@ async def check_google_maps_health() -> Dict[str, Any]:
         },
         "backend_routing_strategy": {
             "primary": "Google Routes API v2 (TRAFFIC_AWARE + TRAFFIC_ON_POLYLINE)",
-            "secondary": "Google Distance Matrix (traffic_model: best_guess)",
+            "secondary": "Google Directions API (driving mode, overview_polyline)",
+            "tertiary": "Google Distance Matrix (traffic_model: best_guess)",
             "fallback": "Haversine + Urban Road Winding Factor (1.35x @ 25km/h)",
             "resilience": "Automatic graceful degradation, zero downtime guarantee",
             "field_mask": "routes.duration,routes.staticDuration,routes.distanceMeters,routes.polyline.encodedPolyline,routes.legs.travelAdvisory.speedReadingIntervals",
