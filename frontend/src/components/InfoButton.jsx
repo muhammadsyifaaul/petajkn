@@ -4,12 +4,12 @@ import './InfoButton.css';
 
 /**
  * Accessible, lightweight InfoButton (ℹ️) component.
- * Conforms to PETA-JKN information contract Phase 3:
  * - Proper accessible name (aria-label)
  * - Enter/Space to open/toggle
  * - Escape to close (with focus restoration)
  * - Click outside to close
- * - Viewport boundary positioning (prevent clipping)
+ * - Viewport boundary detection: auto-flips placement if the popover
+ *   would overflow any edge of the screen (prevents clipping near header/edges)
  * - Touch-friendly hit target (min 32x32px click area)
  */
 export default function InfoButton({
@@ -23,6 +23,8 @@ export default function InfoButton({
   badgeText = null
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  // resolvedPlacement is recalculated after the popover mounts so it always fits
+  const [resolvedPlacement, setResolvedPlacement] = useState(placement);
   const buttonRef = useRef(null);
   const popoverRef = useRef(null);
 
@@ -34,8 +36,55 @@ export default function InfoButton({
 
   const close = () => {
     setIsOpen(false);
+    // reset so next open starts fresh
+    setResolvedPlacement(placement);
     buttonRef.current?.focus();
   };
+
+  // ── Viewport boundary detection ─────────────────────────────────────────
+  // Runs after the popover is painted. Measures whether it overflows any
+  // viewport edge and picks the best fitting placement automatically.
+  useEffect(() => {
+    if (!isOpen || !popoverRef.current || !buttonRef.current) return;
+
+    const popover  = popoverRef.current;
+    const button   = buttonRef.current;
+    const pRect    = popover.getBoundingClientRect();
+    const bRect    = button.getBoundingClientRect();
+    const vw       = window.innerWidth  || document.documentElement.clientWidth;
+    const vh       = window.innerHeight || document.documentElement.clientHeight;
+    const margin   = 8; // minimum gap from viewport edge
+
+    // Space available in each direction from the button's centre
+    const spaceAbove  = bRect.top;
+    const spaceBelow  = vh - bRect.bottom;
+    const spaceLeft   = bRect.left;
+    const spaceRight  = vw - bRect.right;
+
+    const popH = pRect.height;
+    const popW = pRect.width;
+
+    // Determine the best axis (vertical preferred, then horizontal)
+    let best = placement;
+
+    const fitsAbove = spaceAbove  >= popH + margin;
+    const fitsBelow = spaceBelow  >= popH + margin;
+    const fitsLeft  = spaceLeft   >= popW + margin;
+    const fitsRight = spaceRight  >= popW + margin;
+
+    if (placement === 'top' || placement === 'bottom') {
+      if (placement === 'top' && !fitsAbove)  best = fitsBelow ? 'bottom' : fitsRight ? 'right' : 'left';
+      if (placement === 'bottom' && !fitsBelow) best = fitsAbove ? 'top'  : fitsRight ? 'right' : 'left';
+    } else {
+      if (placement === 'left'  && !fitsLeft)  best = fitsRight ? 'right' : fitsBelow ? 'bottom' : 'top';
+      if (placement === 'right' && !fitsRight) best = fitsLeft  ? 'left'  : fitsBelow ? 'bottom' : 'top';
+    }
+
+    if (best !== resolvedPlacement) {
+      setResolvedPlacement(best);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]); // re-run whenever the popover opens (placement prop is stable)
 
   // Close on Escape or click outside
   useEffect(() => {
@@ -56,6 +105,7 @@ export default function InfoButton({
         !buttonRef.current.contains(e.target)
       ) {
         setIsOpen(false);
+        setResolvedPlacement(placement);
       }
     };
 
@@ -94,7 +144,7 @@ export default function InfoButton({
           role="dialog"
           aria-modal="false"
           aria-label={title || 'Informasi Penjelas'}
-          className={`peta-info-popover placement-${placement}`}
+          className={`peta-info-popover placement-${resolvedPlacement}`}
           onClick={(e) => e.stopPropagation()}
         >
           <div className="peta-info-popover-header">

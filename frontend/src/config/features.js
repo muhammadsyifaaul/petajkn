@@ -11,4 +11,5 @@
  */
 export const FEATURE_FLAGS = {
   ENABLE_NATIONAL_DIRECTORY_TAB: false,
+  ENABLE_RISK_DASHBOARD_TAB: true,
 };

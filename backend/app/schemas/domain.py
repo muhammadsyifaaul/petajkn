@@ -3,6 +3,27 @@ from typing import List, Optional, Dict, Any
 from datetime import datetime, timezone
 from enum import Enum
 
+class ReferralReasonCode(str, Enum):
+    """
+    Kode alasan rujukan terstruktur (bukan teks bebas) — digunakan untuk analitik dan
+    deteksi sinyal risiko. Mematuhi prinsip ZERO PII: tidak ada diagnosis klinis tersimpan.
+    """
+    LAYANAN_HANYA_DI_TUJUAN = "LAYANAN_HANYA_DI_TUJUAN"
+    """Layanan/spesialisasi yang dibutuhkan hanya tersedia di faskes tujuan yang dipilih."""
+    ALTERNATIF_TANPA_LAYANAN_ATAU_KUOTA = "ALTERNATIF_TANPA_LAYANAN_ATAU_KUOTA"
+    """Semua faskes alternatif tidak memiliki layanan yang dibutuhkan atau kuota habis."""
+    KAPASITAS_ALTERNATIF_PENUH_ATAU_DATA_USANG = "KAPASITAS_ALTERNATIF_PENUH_ATAU_DATA_USANG"
+    """Kapasitas/BOR faskes alternatif penuh, atau data kapasitas terlalu usang untuk dipercaya."""
+    TENAGA_ATAU_ALAT_ALTERNATIF_TIDAK_TERSEDIA = "TENAGA_ATAU_ALAT_ALTERNATIF_TIDAK_TERSEDIA"
+    """Tenaga medis spesialis atau peralatan yang diperlukan tidak tersedia di alternatif."""
+    GAWAT_DARURAT = "GAWAT_DARURAT"
+    """Kondisi gawat darurat — pengecualian dari aturan R1 dan R2."""
+    PERMINTAAN_PASIEN = "PERMINTAAN_PASIEN"
+    """Atas permintaan pasien/keluarga memilih faskes tertentu."""
+    LAINNYA = "LAINNYA"
+    """Alasan lain yang tidak tercakup kode di atas (memerlukan catatan tambahan)."""
+
+
 class ReferralStatus(str, Enum):
     DRAFT = "DRAFT"
     CLINICAL_APPROVED = "CLINICAL_APPROVED"
@@ -192,15 +213,71 @@ class ServiceCatalogItem(BaseModel):
     description: str
     active: bool = True
 
+class CuplikanKandidat(BaseModel):
+    """
+    Snapshot kondisi satu kandidat faskes pada saat keputusan rujukan dibuat.
+    Digunakan oleh Risk Engine untuk mendeteksi R2 (Alternatif Lebih Baik Diabaikan)
+    dan R5 (Data Usang). Tidak menyimpan PII — hanya kode faskes dan metrik agregat.
+    """
+    rank: int = Field(..., description="Peringkat DWS kandidat saat keputusan (1 = terbaik)")
+    hospital_code: str = Field(..., description="Kode internal faskes kandidat")
+    hospital_name: str = Field(..., description="Nama tampilan faskes kandidat")
+    total_dws_score: Optional[float] = Field(None, description="Skor DWS total (0–1)")
+    score_quota: Optional[float] = Field(None, description="Skor komponen kuota (0–1)")
+    score_bor: Optional[float] = Field(None, description="Skor komponen BOR (0–1)")
+    score_distance: Optional[float] = Field(None, description="Skor komponen jarak/ETA (0–1)")
+    bor: Optional[float] = Field(None, description="BOR (%) saat pengambilan keputusan")
+    quota_remaining: Optional[int] = Field(None, description="Sisa kuota poliklinik saat keputusan")
+    road_distance_km: Optional[float] = Field(None, description="Jarak jalan raya dari FKTP (km)")
+    duration_minutes: Optional[float] = Field(None, description="Estimasi waktu tempuh (menit)")
+    data_age_minutes: Optional[float] = Field(None, description="Umur data kapasitas saat keputusan (menit)")
+    capacity_data_source: Optional[str] = Field(None, description="Sumber data kapasitas: live/cache/simulasi/sampel_siranap/fallback")
+    is_selected: bool = Field(False, description="True bila ini faskes yang akhirnya dipilih dokter")
+    is_locked_by_safeguard: bool = Field(False, description="True bila kandidat ini dikunci oleh safeguard BOR")
+    snapshot_at: Optional[str] = Field(None, description="Timestamp ISO saat snapshot diambil")
+
+
 class ReferralCreateRequest(BaseModel):
     fktp_code: str
     patient_pseudonym: str = Field(..., description="ID pseudonim pasien sintetis (misal: Pasien-JKN-409)")
     service_code: str
     hospital_code: str
-    referral_reason: Optional[str] = Field("", max_length=500, description="Alasan kebutuhan rujukan ke faskes lanjutan (maksimal 500 karakter)")
-    clinical_notes: str = Field("", description="Catatan klinis ringkas")
+    # --- Structured referral reason (menggantikan free-text referral_reason) ---
+    kode_alasan: ReferralReasonCode = Field(
+        ...,
+        description="Kode alasan rujukan terstruktur (wajib). Dipilih dari enum ReferralReasonCode."
+    )
+    butir_pendukung: Optional[Dict[str, Any]] = Field(
+        None,
+        description=(
+            "Data pendukung alasan rujukan dalam format JSON terstruktur (opsional). "
+            "Contoh: {\"alternatif_dipertimbangkan\": [\"RS-KDS-02\"], \"kuota_sisa_alternatif\": 0, "
+            "\"catatan_tambahan\": \"Hanya untuk LAINNYA — tidak boleh mengandung PII\"}. "
+            "Untuk kode LAINNYA: sertakan catatan singkat non-klinis di butir_pendukung.catatan_tambahan."
+        )
+    )
+    cuplikan_kandidat: Optional[List[CuplikanKandidat]] = Field(
+        None,
+        description=(
+            "Snapshot daftar kandidat rekomendasi DWS pada saat dokter membuat keputusan rujukan. "
+            "Digunakan Risk Engine (Task 2) untuk mendeteksi R2 dan R5. "
+            "Kirim semua kandidat yang ditampilkan UI, termasuk yang tidak dipilih."
+        )
+    )
+    clinical_notes: str = Field("", description="Catatan klinis ringkas (hanya untuk faskes berwenang, tidak masuk analitik)")
     is_safeguard_override: bool = False
     override_reason: Optional[str] = None
+    # Task 13 — Friction Log: wajib diisi bila is_safeguard_override=True (BOR ≥ 85% atau kuota 0)
+    friction_log_justification: Optional[str] = Field(
+        None,
+        max_length=1000,
+        description=(
+            "Justifikasi klinis mengapa safeguard BOR/kuota diabaikan (Friction Log). "
+            "WAJIB diisi bila is_safeguard_override=True. "
+            "Tidak boleh mengandung identitas pasien (PII). "
+            "Disimpan untuk audit kepatuhan BPJS verifikator."
+        )
+    )
     idempotency_key: Optional[str] = None
     simulation_mode: bool = False
     origin_type: Optional[OriginType] = None

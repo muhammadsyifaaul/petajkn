@@ -30,6 +30,7 @@ class AtomicReservationService:
         clinical_notes: str,
         is_safeguard_override: bool = False,
         override_reason: Optional[str] = None,
+        friction_log_justification: Optional[str] = None,
         idempotency_key: Optional[str] = None,
         simulation_mode: bool = False,
         origin_type: Optional[str] = None,
@@ -38,7 +39,12 @@ class AtomicReservationService:
         referral_type: Optional[str] = "RAWAT_JALAN",
         actor_role: Optional[str] = "DOKTER_FKTP",
         is_draft_only: bool = False,
-        referral_reason: Optional[str] = None
+        # Structured referral reason fields (Task 1) — replaces free-text referral_reason
+        kode_alasan: Optional[str] = None,
+        butir_pendukung: Optional[Dict[str, Any]] = None,
+        cuplikan_kandidat: Optional[Any] = None,
+        # Deprecated: kept for backward-compat during migration; not stored in analytics
+        referral_reason: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Atomically decrements quota and records referral + digital ticket for operational mode,
@@ -76,6 +82,23 @@ class AtomicReservationService:
 
         watermark = "DRAF SIMULASI — BELUM DIKIRIM KE FASILITAS NYATA — BUKAN RUJUKAN RESMI BPJS KESEHATAN"
 
+        # Task 13: Friction Log validation — if override requested, justification is mandatory.
+        # Applied in BOTH simulation and operational modes to ensure the friction log
+        # is always captured regardless of simulation flag.
+        if is_safeguard_override:
+            clean_justification = (friction_log_justification or "").strip()
+            if not clean_justification:
+                raise ValueError(
+                    "Justifikasi Klinis (Friction Log) wajib diisi ketika melewati safeguard BOR/kuota. "
+                    "Isi kolom 'Justifikasi Klinis Mengabaikan Safeguard' sebelum melanjutkan."
+                )
+            if len(clean_justification) < 10:
+                raise ValueError(
+                    "Justifikasi klinis terlalu singkat (minimal 10 karakter). "
+                    "Jelaskan alasan medis yang mendasari keputusan ini."
+                )
+            friction_log_justification = clean_justification  # use cleaned value
+
         # --- SIMULATION MODE (Isolated from operational quotas) ---
         if is_sim:
             hosp = await db.hospitals.find_one({"code": hospital_code})
@@ -108,9 +131,19 @@ class AtomicReservationService:
                 "service_code": service_code,
                 "service_name": service_name,
                 "clinical_notes": clinical_notes,
+                # --- Structured referral reason (Task 1) ---
+                "kode_alasan": kode_alasan or "LAINNYA",
+                "butir_pendukung": butir_pendukung or {},
+                "cuplikan_kandidat": [
+                    (c.model_dump() if hasattr(c, "model_dump") else dict(c))
+                    for c in (cuplikan_kandidat or [])
+                ],
+                # Deprecated free-text kept only for operational/clinical context (NOT analytics)
                 "referral_reason": (referral_reason or "").strip(),
                 "is_safeguard_override": is_safeguard_override,
                 "override_reason": override_reason,
+                # Task 13: Friction Log — stored only when override is active, never contains PII
+                "friction_log_justification": friction_log_justification if is_safeguard_override else None,
                 "referral_type": clean_referral_type,
                 "actor_role": clean_actor_role,
                 "is_draft_only": is_draft_only,
@@ -156,6 +189,9 @@ class AtomicReservationService:
                 "service_code": service_code,
                 "referral_type": clean_referral_type,
                 "is_simulation": True,
+                # Task 13: friction log presence recorded in audit (not the text — text is in referral doc)
+                "safeguard_override": is_safeguard_override,
+                "friction_log_present": bool(friction_log_justification),
                 "created_at": now
             })
 
@@ -225,9 +261,19 @@ class AtomicReservationService:
                     "service_code": service_code,
                     "service_name": matched_service.get("name", service_code),
                     "clinical_notes": clinical_notes,
+                    # --- Structured referral reason (Task 1) ---
+                    "kode_alasan": kode_alasan or "LAINNYA",
+                    "butir_pendukung": butir_pendukung or {},
+                    "cuplikan_kandidat": [
+                        (c.model_dump() if hasattr(c, "model_dump") else dict(c))
+                        for c in (cuplikan_kandidat or [])
+                    ],
+                    # Deprecated free-text kept only for clinical context (NOT analytics)
                     "referral_reason": (referral_reason or "").strip(),
                     "is_safeguard_override": is_safeguard_override,
                     "override_reason": override_reason,
+                    # Task 13: Friction Log — stored only when override is active
+                    "friction_log_justification": friction_log_justification if is_safeguard_override else None,
                     "referral_type": clean_referral_type,
                     "actor_role": clean_actor_role,
                     "is_draft_only": is_draft_only,
@@ -266,6 +312,8 @@ class AtomicReservationService:
                     "hospital_code": hospital_code,
                     "service_code": service_code,
                     "is_safeguard_override": is_safeguard_override,
+                    # Task 13: record friction log presence without storing the text
+                    "friction_log_present": bool(friction_log_justification),
                     "is_simulation": False,
                     "created_at": now
                 })

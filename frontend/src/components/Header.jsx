@@ -3,7 +3,7 @@ import {
   Stethoscope, Ticket, CheckSquare, BarChart3, 
   ShieldCheck, Activity, Server, Database, MapPin, 
   X, RefreshCw, CheckCircle2, AlertTriangle, Building2,
-  Compass, Command
+  Compass, Command, ShieldAlert
 } from 'lucide-react';
 import { fetchHealthCheck } from '../api';
 import { FEATURE_FLAGS } from '../config/features';
@@ -21,10 +21,14 @@ export default function Header({ activeTab, onTabChange, onOpenTour, onOpenComma
     { id: 'ticket', label: 'Tiket Pasien (E-Boarding Pass)', shortLabel: 'Tiket Pasien', icon: Ticket },
     { id: 'admission', label: 'Kiosk Admisi RS', shortLabel: 'Kiosk Admisi', icon: CheckSquare },
     { id: 'capacity', label: 'Monitoring Kapasitas & BOR', shortLabel: 'Monitoring BOR', icon: BarChart3 },
+    { id: 'risk', label: 'Dashboard Risiko Verifikator', shortLabel: 'Dashboard Risiko', icon: ShieldAlert },
   ];
 
   const tabs = allTabs.filter(tab => {
     if (tab.id === 'directory' && !FEATURE_FLAGS.ENABLE_NATIONAL_DIRECTORY_TAB) {
+      return false;
+    }
+    if (tab.id === 'risk' && !FEATURE_FLAGS.ENABLE_RISK_DASHBOARD_TAB) {
       return false;
     }
     return true;

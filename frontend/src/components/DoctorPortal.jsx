@@ -6,7 +6,9 @@ import {
   fetchRegions,
   fetchServices,
   fetchDirectoryFacilities,
-  fetchDirectoryRegencies
+  fetchDirectoryRegencies,
+  fetchReferralReasonCodes,
+  explainRank
 } from '../api';
 import GoogleMapComponent from './GoogleMapComponent';
 import GuidedTour from './GuidedTour';
@@ -177,11 +179,9 @@ const FAQ_ITEMS = [
   }
 ];
 
-export const REFERRAL_REASON_TEMPLATES = {
-  RAWAT_JALAN: 'Memerlukan evaluasi/pemeriksaan lanjutan oleh layanan spesialis.',
-  RAWAT_INAP: 'Memerlukan evaluasi rumah sakit untuk kebutuhan perawatan lanjutan.',
-  GAWAT_DARURAT: 'Memerlukan penilaian segera sesuai kondisi kegawatdaruratan.'
-};
+// REFERRAL_REASON_TEMPLATES removed — replaced by structured kode_alasan radio buttons (Task 1 PHASE 4)
+// Kept as empty export to avoid breaking any external import references.
+export const REFERRAL_REASON_TEMPLATES = {};
 
 export default function DoctorPortal({ 
   onReferralSuccess, 
@@ -249,7 +249,14 @@ export default function DoctorPortal({
   // Clinical Referral Context & Role
   const [actorRole, setActorRole] = useState('DOKTER_FKTP'); // 'DOKTER_FKTP' | 'PETUGAS_FKTP'
   const [referralType, setReferralType] = useState('RAWAT_JALAN'); // 'RAWAT_JALAN' | 'RAWAT_INAP' | 'GAWAT_DARURAT'
-  const [referralReason, setReferralReason] = useState(REFERRAL_REASON_TEMPLATES.RAWAT_JALAN);
+  // Task 1 PHASE 4: structured referral reason (replaces free-text referralReason)
+  const [kodeAlasan, setKodeAlasan] = useState('');           // enum value — NO default; user must actively choose
+  const [butirPendukung, setButirPendukung] = useState('');   // conditional text for LAINNYA / PERMINTAAN_PASIEN
+  const [alasanOptions, setAlasanOptions] = useState([]);     // fetched from GET /api/referrals/meta/alasan-kode
+  const [alasanLoading, setAlasanLoading] = useState(false);
+  // Deprecated free-text kept only so handleReferralTypeChange compiles; no longer rendered or sent
+  const referralReason = '';
+  const setReferralReason = () => {};
   const [patientId, setPatientId] = useState('SIMULASI-PASIEN-DEMO');
   const [diagnosis, setDiagnosis] = useState('Simulasi klinis: Evaluasi rujukan terarah');
   const [doctorName, setDoctorName] = useState('dr. Simulasi Dokter DPJP');
@@ -259,12 +266,8 @@ export default function DoctorPortal({
   const handleReferralTypeChange = (newType) => {
     setReferralType(newType);
     setDismissedContradiction(false);
-    setReferralReason(prev => {
-      if (!prev || Object.values(REFERRAL_REASON_TEMPLATES).includes(prev)) {
-        return REFERRAL_REASON_TEMPLATES[newType] || prev;
-      }
-      return prev;
-    });
+    // kodeAlasan is NOT auto-reset when type changes — doctor must consciously choose again
+    // (free-text template logic removed in Task 1 PHASE 4)
   };
 
   const getClinicalContradiction = () => {
@@ -309,6 +312,32 @@ export default function DoctorPortal({
 
   // Inpatient bed simulation accordion toggle state per hospital card
   const [expandedBedSims, setExpandedBedSims] = useState({});
+
+  // Task 1 PHASE 4: fetch structured reason codes from API on component mount
+  useEffect(() => {
+    let mounted = true;
+    setAlasanLoading(true);
+    fetchReferralReasonCodes()
+      .then(data => {
+        if (mounted && Array.isArray(data?.kode_alasan_options)) {
+          setAlasanOptions(data.kode_alasan_options);
+        }
+      })
+      .catch(() => {
+        // Fallback static options if API unavailable (mirrors backend enum exactly)
+        if (mounted) setAlasanOptions([
+          { value: 'LAYANAN_HANYA_DI_TUJUAN',                   label: 'Layanan hanya tersedia di faskes tujuan',                description: 'Spesialisasi/layanan tidak ada di faskes lain dalam radius pilihan.' },
+          { value: 'ALTERNATIF_TANPA_LAYANAN_ATAU_KUOTA',       label: 'Semua alternatif tidak punya layanan atau kuota habis',  description: 'Faskes alternatif tidak menyediakan layanan ini, atau semua kuotanya sudah penuh.' },
+          { value: 'KAPASITAS_ALTERNATIF_PENUH_ATAU_DATA_USANG', label: 'Kapasitas alternatif penuh atau data terlalu usang',     description: 'BOR faskes alternatif di atas ambang batas, atau data kapasitas sudah > 12 jam.' },
+          { value: 'TENAGA_ATAU_ALAT_ALTERNATIF_TIDAK_TERSEDIA', label: 'Tenaga medis/peralatan spesifik tidak tersedia di alternatif', description: 'Dokter spesialis atau peralatan hanya ada di faskes tujuan.' },
+          { value: 'GAWAT_DARURAT',    label: 'Kondisi gawat darurat',              description: 'Pasien butuh penanganan segera — dikecualikan dari pengecekan alternatif.' },
+          { value: 'PERMINTAAN_PASIEN', label: 'Atas permintaan pasien / keluarga', description: 'Pasien atau keluarga aktif memilih faskes tujuan ini.' },
+          { value: 'LAINNYA',          label: 'Lainnya',                            description: 'Alasan di luar kategori di atas. Sertakan keterangan singkat di kolom tambahan.' },
+        ]);
+      })
+      .finally(() => { if (mounted) setAlasanLoading(false); });
+    return () => { mounted = false; };
+  }, []);
   const toggleBedSim = (hospCode) => {
     setExpandedBedSims(prev => ({
       ...prev,
@@ -336,6 +365,12 @@ export default function DoctorPortal({
   const [reserving, setReserving] = useState(false);
   const [reservationSessionKey, setReservationSessionKey] = useState(null);
   const [reservationError, setReservationError] = useState(null);
+  // Task 13: Friction Log state — only used when doctor overrides a safeguard-locked hospital
+  const [frictionLogJustification, setFrictionLogJustification] = useState('');
+
+  // Task 7: AI Ranking Explainer state — keyed by hospital code
+  // { [hospitalCode]: { status: 'idle'|'loading'|'done'|'error', text: string } }
+  const [aiExplanations, setAiExplanations] = useState({});
 
   // Secondary Section: National Directory Catalog Search (Read-only, non-reservable)
   const [catalogSearchQ, setCatalogSearchQ] = useState('');
@@ -947,7 +982,7 @@ export default function DoctorPortal({
         isUserPinMode,
         isCustomPinValid,
         isAmbulanceMode,
-        isAmbulanceValid
+        isAmbulanceValid,
       };
       setIsSearchStale(false);
       if (recs.length > 0) {
@@ -1148,12 +1183,15 @@ export default function DoctorPortal({
   const destRegencies = destProvinceObj?.regencies || [];
 
   const openReservationModal = (cand) => {
-    if (isSearchStale || cand.breakdown?.is_locked_by_safeguard) return;
-    // Generate a stable idempotency key for this reservation attempt
+    if (isSearchStale) return;
+    // Task 13: Locked hospitals are now ALLOWED into the modal.
+    // The friction log textarea inside the modal handles clinical autonomy —
+    // we never hard-block a doctor, per the CLINICAL AUTONOMY guardrail.
     const newKey = `IDEMP-${cand.hospital.code}-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
     setReservationSessionKey(newKey);
     setTargetCandidate(cand);
     setReservationError(null);
+    setFrictionLogJustification(''); // always reset for new modal open
     setModalOpen(true);
   };
 
@@ -1162,6 +1200,7 @@ export default function DoctorPortal({
     setModalOpen(false);
     setReservationSessionKey(null);
     setReservationError(null);
+    setFrictionLogJustification('');
   };
 
   const handleConfirmReservation = async () => {
@@ -1192,8 +1231,38 @@ export default function DoctorPortal({
         hospital_code: targetCandidate.hospital.code,
         service_code: selectedServiceCode,
         clinical_notes: `${diagnosis} (${actorRole === 'PETUGAS_FKTP' ? 'Petugas Administrasi' : 'Dokter DPJP'}: ${doctorName})`,
-        referral_reason: referralReason ? referralReason.slice(0, 500) : '',
-        is_safeguard_override: false,
+        // Task 1 PHASE 4: structured reason fields (replaces free-text referral_reason)
+        kode_alasan: kodeAlasan,
+        butir_pendukung: (kodeAlasan === 'LAINNYA' || kodeAlasan === 'PERMINTAAN_PASIEN') && butirPendukung.trim()
+          ? { catatan_tambahan: butirPendukung.trim() }
+          : {},
+        // cuplikan_kandidat: snapshot of ranked candidates at decision time
+        // Built from the current recommendations list so Risk Engine can evaluate R2/R5
+        cuplikan_kandidat: recommendations.map((rec, idx) => ({
+          rank: idx + 1,
+          hospital_code: rec.hospital?.code || '',
+          hospital_name: rec.hospital?.name || '',
+          total_dws_score: rec.breakdown?.total_dws_score ?? null,
+          score_quota: rec.breakdown?.score_quota ?? null,
+          score_bor: rec.breakdown?.score_bor ?? null,
+          score_distance: rec.breakdown?.score_distance ?? null,
+          bor: rec.hospital?.bor ?? null,
+          quota_remaining: rec.service?.quota_remaining ?? null,
+          road_distance_km: rec.breakdown?.road_distance_km ?? null,
+          duration_minutes: rec.breakdown?.duration_minutes ?? null,
+          data_age_minutes: rec.breakdown?.cache_age_seconds != null
+            ? Math.round(rec.breakdown.cache_age_seconds / 60)
+            : null,
+          capacity_data_source: rec.breakdown?.capacity_provenance || rec.breakdown?.data_provenance || null,
+          is_selected: rec.hospital?.code === targetCandidate?.hospital?.code,
+          is_locked_by_safeguard: rec.breakdown?.is_locked_by_safeguard ?? false,
+          snapshot_at: new Date().toISOString(),
+        })),
+        is_safeguard_override: targetCandidate.breakdown?.is_locked_by_safeguard ? true : false,
+        // Task 13: friction log — only sent when override is active
+        friction_log_justification: targetCandidate.breakdown?.is_locked_by_safeguard
+          ? frictionLogJustification.trim()
+          : undefined,
         idempotency_key: currentKey,
         simulation_mode: isSimMode,
         origin_type: currentFktp?.origin_type || (isAmbulanceMode ? 'LOKASI_AMBULANS' : (isUserPinMode ? 'SIMULATED_USER_PIN' : (currentFktp?.is_simulation ? 'SIMULATED_FROM_MAPPED_FACILITY' : 'VERIFIED_FKTP'))),
@@ -1518,141 +1587,121 @@ export default function DoctorPortal({
             )}
           </div>
 
-          {/* 2b. Standalone Alasan Rujukan Field */}
+          {/* 2b. Structured Referral Reason — Radio Button Group (Task 1 PHASE 4) */}
           <div className="form-group" data-tour="referral-reason" style={{ marginBottom: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
               <label className="form-label" style={{ margin: 0, fontWeight: 700 }}>
-                Alasan Rujukan
+                Alasan Rujukan <span style={{ color: '#DC2626' }}>*</span>
               </label>
-              <span style={{ 
-                fontSize: '0.68rem', 
-                color: referralReason.length >= 480 ? '#DC2626' : '#64748B', 
-                fontWeight: 600 
-              }}>
-                {referralReason.length}/500 karakter
-              </span>
+              {!kodeAlasan && !alasanLoading && (
+                <span style={{ fontSize: '0.66rem', color: '#DC2626', fontWeight: 700, background: '#FEF2F2', padding: '1px 7px', borderRadius: 4, border: '1px solid #FECACA' }}>
+                  Wajib dipilih
+                </span>
+              )}
+              {kodeAlasan && (
+                <span style={{ fontSize: '0.66rem', color: '#059669', fontWeight: 700, background: '#ECFDF5', padding: '1px 7px', borderRadius: 4, border: '1px solid #A7F3D0' }}>
+                  ✓ Dipilih
+                </span>
+              )}
             </div>
-            
-            <p style={{ fontSize: '0.72rem', color: '#64748B', margin: '0 0 6px 0', lineHeight: 1.4 }}>
-              Jelaskan indikasi medis dan pertimbangan klinis perlunya rujukan ke faskes rujukan tingkat lanjut.
+
+            <p style={{ fontSize: '0.72rem', color: '#64748B', margin: '0 0 10px 0', lineHeight: 1.4 }}>
+              Pilih satu kode alasan yang paling tepat menggambarkan dasar klinis atau administratif rujukan ini.
+              Tidak ada pilihan default — dokter wajib menentukan secara aktif.
             </p>
 
-            <textarea
-              className="form-input"
-              rows={3}
-              maxLength={500}
-              value={referralReason}
-              onChange={(e) => setReferralReason(e.target.value.slice(0, 500))}
-              placeholder="Tuliskan alasan klinis perlunya rujukan (maksimal 500 karakter)..."
-              style={{
-                width: '100%',
-                fontSize: '0.8rem',
-                lineHeight: 1.45,
-                resize: 'vertical',
-                boxSizing: 'border-box',
-                padding: '8px 10px',
-                borderRadius: 6,
-                borderColor: '#CBD5E1'
-              }}
-            />
-
-            {/* Quick Template Options */}
-            <div style={{ marginTop: 6 }}>
-              <div style={{ fontSize: '0.66rem', color: '#64748B', fontWeight: 600, marginBottom: 4 }}>
-                Opsi Teks Cepat (Quick Template):
+            {alasanLoading ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 0', color: '#64748B', fontSize: '0.78rem' }}>
+                <svg style={{ width: 16, height: 16, animation: 'spin 1s linear infinite' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" strokeOpacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round"/>
+                </svg>
+                Memuat pilihan alasan...
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                {[
-                  { id: 'RAWAT_JALAN', label: 'Rawat Jalan', text: REFERRAL_REASON_TEMPLATES.RAWAT_JALAN },
-                  { id: 'RAWAT_INAP', label: 'Rawat Inap', text: REFERRAL_REASON_TEMPLATES.RAWAT_INAP },
-                  { id: 'GAWAT_DARURAT', label: 'Gawat Darurat', text: REFERRAL_REASON_TEMPLATES.GAWAT_DARURAT }
-                ].map(tmpl => (
-                  <button
-                    key={tmpl.id}
-                    type="button"
-                    onClick={() => setReferralReason(tmpl.text)}
-                    style={{
-                      fontSize: '0.68rem',
-                      padding: '3px 8px',
-                      borderRadius: 4,
-                      border: '1px solid',
-                      borderColor: referralReason === tmpl.text ? '#0284C7' : '#E2E8F0',
-                      background: referralReason === tmpl.text ? '#E0F2FE' : '#F8FAFC',
-                      color: referralReason === tmpl.text ? '#0369A1' : '#475569',
-                      cursor: 'pointer',
-                      fontWeight: referralReason === tmpl.text ? 700 : 500,
-                      transition: 'all 0.15s'
-                    }}
-                    title={`Gunakan teks template: "${tmpl.text}"`}
-                  >
-                    + {tmpl.label}
-                  </button>
-                ))}
+            ) : (
+              <div
+                role="radiogroup"
+                aria-label="Kode alasan rujukan"
+                aria-required="true"
+                style={{ display: 'flex', flexDirection: 'column', gap: 6 }}
+              >
+                {alasanOptions.map(opt => {
+                  const isSelected = kodeAlasan === opt.value;
+                  const isEmergency = opt.value === 'GAWAT_DARURAT';
+                  const needsNote = opt.value === 'LAINNYA' || opt.value === 'PERMINTAAN_PASIEN';
+                  return (
+                    <label
+                      key={opt.value}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        gap: 10,
+                        padding: '9px 12px',
+                        borderRadius: 8,
+                        border: `1px solid ${isSelected ? (isEmergency ? '#FCA5A5' : '#93C5FD') : '#E2E8F0'}`,
+                        background: isSelected
+                          ? (isEmergency ? '#FEF2F2' : '#EFF6FF')
+                          : '#FAFAFA',
+                        cursor: 'pointer',
+                        transition: 'all 0.15s',
+                      }}
+                    >
+                      <input
+                        type="radio"
+                        name="kode_alasan"
+                        value={opt.value}
+                        checked={isSelected}
+                        onChange={() => {
+                          setKodeAlasan(opt.value);
+                          if (opt.value !== 'LAINNYA' && opt.value !== 'PERMINTAAN_PASIEN') {
+                            setButirPendukung('');
+                          }
+                        }}
+                        style={{ marginTop: 2, flexShrink: 0, accentColor: isEmergency ? '#DC2626' : '#0066B3' }}
+                        aria-describedby={`alasan-desc-${opt.value}`}
+                      />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <span style={{
+                          fontSize: '0.82rem',
+                          fontWeight: isSelected ? 700 : 500,
+                          color: isSelected ? (isEmergency ? '#DC2626' : '#0066B3') : '#1E293B',
+                          display: 'block',
+                        }}>
+                          {opt.label}
+                        </span>
+                        <span
+                          id={`alasan-desc-${opt.value}`}
+                          style={{ fontSize: '0.7rem', color: '#64748B', display: 'block', marginTop: 1, lineHeight: 1.4 }}
+                        >
+                          {opt.description}
+                        </span>
+                        {/* Conditional text input for LAINNYA or PERMINTAAN_PASIEN */}
+                        {isSelected && needsNote && (
+                          <div style={{ marginTop: 8 }}>
+                            <input
+                              type="text"
+                              className="form-input"
+                              maxLength={200}
+                              value={butirPendukung}
+                              onChange={e => setButirPendukung(e.target.value.slice(0, 200))}
+                              placeholder={
+                                opt.value === 'LAINNYA'
+                                  ? 'Keterangan singkat non-klinis (maks. 200 karakter) — jangan cantumkan PII...'
+                                  : 'Catatan singkat mengenai preferensi pasien (opsional)...'
+                              }
+                              style={{ fontSize: '0.78rem', padding: '6px 9px', width: '100%', boxSizing: 'border-box', borderRadius: 6 }}
+                              aria-label={`Keterangan tambahan untuk ${opt.label}`}
+                            />
+                            <div style={{ fontSize: '0.65rem', color: '#94A3B8', marginTop: 3, textAlign: 'right' }}>
+                              {butirPendukung.length}/200 · Tidak boleh memuat identitas pasien (PII)
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </label>
+                  );
+                })}
               </div>
-            </div>
-
-            {/* Clinical Contradiction Warning Banner (Light & Non-blocking) */}
-            {(() => {
-              const contradiction = getClinicalContradiction();
-              if (!contradiction) return null;
-              return (
-                <div style={{
-                  marginTop: 10,
-                  padding: '10px 12px',
-                  background: '#FFFBEB',
-                  border: '1px solid #FDE68A',
-                  borderLeft: '4px solid #D97706',
-                  borderRadius: 6,
-                  fontSize: '0.76rem',
-                  color: '#92400E'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-                    <AlertTriangle size={16} color="#D97706" style={{ flexShrink: 0, marginTop: 2 }} />
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: 700, marginBottom: 2 }}>
-                        Perhatian Kesesuaian Klinis (Non-Blocking)
-                      </div>
-                      <div style={{ lineHeight: 1.4 }}>
-                        {contradiction.message}
-                      </div>
-                      <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
-                        <button
-                          type="button"
-                          onClick={() => handleReferralTypeChange(contradiction.suggestedType)}
-                          style={{
-                            background: '#D97706',
-                            color: 'white',
-                            border: 'none',
-                            borderRadius: 4,
-                            padding: '4px 10px',
-                            fontSize: '0.72rem',
-                            fontWeight: 700,
-                            cursor: 'pointer'
-                          }}
-                        >
-                          Ubah ke {contradiction.suggestedType === 'GAWAT_DARURAT' ? 'Gawat Darurat' : 'Rawat Jalan'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDismissedContradiction(true)}
-                          style={{
-                            background: 'transparent',
-                            color: '#78350F',
-                            border: '1px solid #D97706',
-                            borderRadius: 4,
-                            padding: '4px 10px',
-                            fontSize: '0.72rem',
-                            cursor: 'pointer'
-                          }}
-                        >
-                          Abaikan (Tetap Lanjutkan)
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })()}
+            )}
           </div>
 
           {/* 3. Administrative Region Selector */}
@@ -2769,6 +2818,8 @@ export default function DoctorPortal({
                         setDestRegency('');
                         setHospSearchQuery('');
                         setBpjsOnlyFilter(false);
+                        // Run search after state updates are committed
+                        setTimeout(() => handleSearchRecommendations(), 0);
                       }}
                       style={{
                         background: 'none',
@@ -3053,6 +3104,8 @@ export default function DoctorPortal({
                         setDestRegency('');
                         setHospSearchQuery('');
                         setBpjsOnlyFilter(false);
+                        // Run search after state updates are committed
+                        setTimeout(() => handleSearchRecommendations(), 0);
                       }}
                       style={{ padding: '6px 14px', fontSize: '0.8rem', margin: '0 auto' }}
                     >
@@ -4035,10 +4088,48 @@ export default function DoctorPortal({
                       </div>
                     </div>
                   ) : isLocked ? (
-                    <div className="safeguard-box danger" style={{ marginTop: 10 }}>
-                      <ShieldAlert size={18} style={{ flexShrink: 0 }} />
-                      <div>
-                        <strong>SAFEGUARD SIMULASI AKTIF:</strong> {breakdown.safeguard_reason}. Sistem menyimulasikan pemblokiran rekomendasi dan reservasi rujukan ke faskes ini untuk mencegah beban berlebih (overcapacity).
+                    // Task 13 — Clinical Autonomy: locked cards show BOTH the safeguard
+                    // warning AND the Friction Log action button. The doctor is NEVER
+                    // hard-blocked; they must provide written justification instead.
+                    <div className="hospital-action-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
+                      {/* Safeguard warning — always visible on locked cards */}
+                      <div className="safeguard-box danger" style={{ marginTop: 0 }}>
+                        <ShieldAlert size={18} style={{ flexShrink: 0 }} />
+                        <div>
+                          <strong>SAFEGUARD SIMULASI AKTIF:</strong> {breakdown.safeguard_reason}. Sistem menyimulasikan pemblokiran rekomendasi dan reservasi rujukan ke faskes ini untuk mencegah beban berlebih (overcapacity).
+                        </div>
+                      </div>
+                      {/* Action button — always rendered (Clinical Autonomy pillar) */}
+                      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                        <button
+                          className="btn btn-primary"
+                          data-tour="referral-action-btn"
+                          onClick={() => openReservationModal(cand)}
+                          disabled={isSearchStale || !kodeAlasan}
+                          title={
+                            isSearchStale
+                              ? "Parameter pencarian telah berubah. Klik 'Perbarui Hasil' untuk menghitung ulang."
+                              : !kodeAlasan
+                              ? "Pilih alasan rujukan (kode terstruktur) di panel kiri sebelum melanjutkan."
+                              : "Dokter dapat melanjutkan dengan mengisi Justifikasi Klinis (Friction Log) pada langkah berikutnya."
+                          }
+                          style={
+                            isSearchStale || !kodeAlasan
+                              ? { background: '#94A3B8', borderColor: '#94A3B8', cursor: 'not-allowed', color: '#FFFFFF' }
+                              : { background: '#EA580C', borderColor: '#C2410C' }
+                          }
+                        >
+                          <span>
+                            {isSearchStale
+                              ? 'Perlu Hitung Ulang (Hasil Stale)'
+                              : !kodeAlasan
+                              ? 'Pilih Alasan Rujukan Terlebih Dahulu'
+                              : referralType === 'GAWAT_DARURAT'
+                              ? 'Lanjutkan dengan Justifikasi Klinis ⚠'
+                              : 'Lanjutkan dengan Friction Log ⚠'}
+                          </span>
+                          <ArrowRight size={16} />
+                        </button>
                       </div>
                     </div>
                   ) : (
@@ -4061,29 +4152,130 @@ export default function DoctorPortal({
                         className="btn btn-primary"
                         data-tour="referral-action-btn"
                         onClick={() => openReservationModal(cand)}
-                        disabled={isSearchStale || cand.breakdown?.is_locked_by_safeguard}
+                        disabled={isSearchStale || !kodeAlasan}
                         title={
                           isSearchStale
                             ? "Parameter pencarian telah berubah. Klik 'Perbarui Hasil' di atas untuk menghitung ulang sebelum membuat draf rujukan."
-                            : cand.breakdown?.is_locked_by_safeguard
-                            ? "Tindakan ditutup karena safeguard faskes penuh/locked"
+                            : !kodeAlasan
+                            ? "Pilih alasan rujukan (kode terstruktur) di panel kiri sebelum melanjutkan."
                             : ""
                         }
                         style={
                           isSearchStale
                             ? { background: '#94A3B8', borderColor: '#94A3B8', cursor: 'not-allowed', color: '#FFFFFF' }
+                            : !kodeAlasan
+                            ? { background: '#94A3B8', borderColor: '#94A3B8', cursor: 'not-allowed', color: '#FFFFFF' }
+                            : isLocked
+                            ? { background: '#EA580C', borderColor: '#C2410C' }
                             : {}
                         }
                       >
                         <span>
                           {isSearchStale
                             ? 'Perlu Hitung Ulang (Hasil Stale)'
+                            : !kodeAlasan
+                            ? 'Pilih Alasan Rujukan Terlebih Dahulu'
+                            : isLocked
+                            ? (referralType === 'GAWAT_DARURAT' ? 'Lanjutkan dengan Justifikasi Klinis ⚠' : 'Lanjutkan dengan Friction Log ⚠')
                             : actorRole === 'PETUGAS_FKTP'
                             ? (referralType === 'GAWAT_DARURAT' ? 'Buat Draf Pengantar Darurat (Simulasi)' : 'Buat Draf Rujukan (Simulasi)')
                             : (referralType === 'GAWAT_DARURAT' ? 'Uji Pengesahan Darurat DPJP (Simulasi)' : 'Uji Alur Pengesahan DPJP (Simulasi)')}
                         </span>
                         <ArrowRight size={16} />
                       </button>
+
+                      {/* Task 7: Tanya AI — Ranking Explainer */}
+                      {!isComparisonCandidate && !isCatalog && (() => {
+                        const hospCode = hosp.code;
+                        const ai = aiExplanations[hospCode] || { status: 'idle' };
+                        const handleTanyaAI = async () => {
+                          setAiExplanations(prev => ({ ...prev, [hospCode]: { status: 'loading' } }));
+                          try {
+                            const res = await explainRank({
+                              hospital_name: hosp.name,
+                              rank: cand.rank,
+                              total_dws_score: breakdown.total_dws_score ?? null,
+                              score_quota: breakdown.score_quota ?? null,
+                              score_bor: breakdown.score_bor ?? null,
+                              score_distance: breakdown.score_distance ?? null,
+                              bor: breakdown.bor ?? hosp.bor ?? null,
+                              quota_remaining: breakdown.quota_remaining ?? cand.service?.quota_remaining ?? null,
+                              duration_minutes: breakdown.duration_minutes ?? null,
+                              road_distance_km: breakdown.road_distance_km ?? breakdown.distance_km ?? null,
+                              referral_type: referralType,
+                              service_name: cand.service?.name || selectedServiceCode,
+                              fktp_name: currentFktp?.name || null,
+                            });
+                            setAiExplanations(prev => ({
+                              ...prev,
+                              [hospCode]: { status: 'done', text: res.explanation, mode: res.mode, disclaimer: res.disclaimer },
+                            }));
+                          } catch (err) {
+                            setAiExplanations(prev => ({
+                              ...prev,
+                              [hospCode]: { status: 'error', text: err.message },
+                            }));
+                          }
+                        };
+                        return (
+                          <div style={{ marginTop: 10 }}>
+                            {ai.status === 'idle' && (
+                              <button
+                                type="button"
+                                onClick={handleTanyaAI}
+                                style={{
+                                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                                  padding: '5px 12px', borderRadius: 7, fontSize: '0.78rem',
+                                  fontWeight: 700, cursor: 'pointer',
+                                  background: '#F0FDF4', border: '1px solid #A7F3D0', color: '#065F46',
+                                }}
+                                aria-label={`Tanya AI mengapa ${hosp.name} mendapat peringkat ini`}
+                              >
+                                <span role="img" aria-hidden="true">🤖</span> Tanya AI — Mengapa peringkat ini?
+                              </button>
+                            )}
+                            {ai.status === 'loading' && (
+                              <div style={{ fontSize: '0.76rem', color: '#64748B', display: 'flex', alignItems: 'center', gap: 6 }}>
+                                <svg style={{ width: 14, height: 14, animation: 'spin 1s linear infinite' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                  <circle cx="12" cy="12" r="10" strokeOpacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round"/>
+                                </svg>
+                                AI sedang menjelaskan...
+                              </div>
+                            )}
+                            {ai.status === 'done' && (
+                              <div style={{
+                                marginTop: 4, padding: '10px 13px',
+                                background: '#F0FDF4', border: '1px solid #A7F3D0', borderRadius: 8,
+                                fontSize: '0.78rem', lineHeight: 1.6, color: '#065F46',
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 5,
+                                  fontSize: '0.66rem', fontWeight: 800, color: '#065F46', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
+                                  <span role="img" aria-hidden="true">🤖</span>
+                                  Penjelasan AI — bukan keputusan klinis.
+                                  {ai.mode === 'fallback' && <span style={{ color: '#64748B', fontWeight: 500, marginLeft: 4 }}>(template)</span>}
+                                </div>
+                                <p style={{ margin: 0 }}>{ai.text}</p>
+                                <button
+                                  type="button"
+                                  onClick={() => setAiExplanations(prev => ({ ...prev, [hospCode]: { status: 'idle' } }))}
+                                  style={{ marginTop: 6, fontSize: '0.68rem', color: '#047857', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'underline' }}
+                                >
+                                  Tutup
+                                </button>
+                              </div>
+                            )}
+                            {ai.status === 'error' && (
+                              <div style={{ fontSize: '0.74rem', color: '#991B1B', marginTop: 4 }}>
+                                Gagal: {ai.text}
+                                <button type="button" onClick={handleTanyaAI}
+                                  style={{ marginLeft: 8, cursor: 'pointer', color: '#DC2626', background: 'none', border: 'none', fontWeight: 700 }}>
+                                  Coba lagi
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </div>
                   )}
                 </div>
@@ -4528,10 +4720,28 @@ export default function DoctorPortal({
 
                   <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: 14, borderRadius: 8 }}>
                     <strong style={{ color: '#1E293B', fontSize: '0.86rem', display: 'block', marginBottom: 6 }}>
-                      Batasan Peran AI (Asisten Gemini)
+                      ✈️ PETA-JKN sebagai Autopilot Co-Pilot Navigasi Rujukan
+                    </strong>
+                    <p style={{ margin: '0 0 10px', fontSize: '0.78rem', color: '#334155', lineHeight: 1.6, fontStyle: 'italic', borderLeft: '3px solid #0066B3', paddingLeft: 10 }}>
+                      "PETA-JKN bekerja layaknya sistem navigasi pesawat terbang (Autopilot Co-Pilot):
+                      <strong> Predictive AI</strong> menghitung cuaca dan jalur (Jarak, Kuota, BOR),
+                      <strong> Generative AI</strong> sebagai kopilot regulasi, dan
+                      <strong> Safeguard Atomic Lock</strong> sebagai rem darurat pencegah tabrakan (overcapacity/double-booking)."
+                    </p>
+                    <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.77rem', color: '#475569', lineHeight: 1.6 }}>
+                      <li><strong>Predictive AI (DWS deterministik):</strong> Menghitung skor matematis berbasis Jarak ETA, Kuota Poli, dan BOR RS — seperti autopilot yang membaca kondisi cuaca dan lalu lintas udara secara real-time.</li>
+                      <li><strong>Generative AI (Gemini Kopilot):</strong> Menjelaskan rekomendasi, merangkum sinyal risiko, dan menjawab pertanyaan navigasi portal — seperti kopilot yang membaca peta penerbangan dan regulasi ruang udara.</li>
+                      <li><strong>Safeguard Atomic Lock:</strong> Mengunci faskes overcapacity (BOR ≥ 85%) dan mencegah double-booking kuota — seperti sistem rem darurat TCAS yang mencegah tabrakan antar pesawat.</li>
+                      <li><strong>Pilot tetap dokter Anda (DPJP):</strong> Semua keputusan klinis dan pengesahan rujukan sepenuhnya berada di tangan dokter perujuk. PETA-JKN hanya menyediakan peta navigasi — bukan autopilot penuh.</li>
+                    </ul>
+                  </div>
+
+                  <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', padding: 14, borderRadius: 8 }}>
+                    <strong style={{ color: '#1E293B', fontSize: '0.86rem', display: 'block', marginBottom: 6 }}>
+                      Batasan Kopilot AI (Asisten Gemini)
                     </strong>
                     <p style={{ margin: 0, fontSize: '0.78rem', color: '#475569', lineHeight: 1.5 }}>
-                      Asisten Gemini pada PETA-JKN bertindak semata-mata sebagai <em>pemandu operasional penggunaan aplikasi</em> (navigasi fitur, penjelasan formula, status kuota, dan panduan teknis). Asisten <strong>TIDAK</strong> melakukan triase klinis, tidak menentukan diagnosis, tidak memberikan anjuran terapi, dan tidak menggantikan keputusan dokter perujuk (DPJP).
+                      Asisten Gemini pada PETA-JKN bertindak sebagai <em>kopilot navigasi operasional</em> — memandu penggunaan fitur, menjelaskan formula DWS, merangkum sinyal risiko, dan menjawab pertanyaan teknis portal. Asisten <strong>TIDAK</strong> melakukan triase klinis, tidak menentukan diagnosis, tidak memberikan anjuran terapi, dan tidak menggantikan keputusan dokter perujuk (DPJP).
                     </p>
                   </div>
                 </div>
@@ -4644,7 +4854,13 @@ export default function DoctorPortal({
       {/* Confirmation Modal */}
       {modalOpen && targetCandidate && (
         <div className="modal-overlay">
-          <div className="modal-content" style={{ maxWidth: 540 }}>
+          <div className="modal-content" style={{
+            maxWidth: 540,
+            maxHeight: '92vh',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+          }}>
             <div className="modal-header">
               <div>
                 <h4 className="modal-title" style={{ margin: 0 }}>
@@ -4671,7 +4887,7 @@ export default function DoctorPortal({
               </button>
             </div>
 
-            <div className="modal-body">
+            <div className="modal-body" style={{ flex: 1, overflowY: 'auto', padding: '20px 24px' }}>
               {/* Simulation Environment Notice */}
               <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', padding: '10px 12px', borderRadius: 8, marginBottom: 14 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
@@ -4778,28 +4994,88 @@ export default function DoctorPortal({
                 </div>
 
                 <div style={{ marginTop: 10 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 3 }}>
-                    <label style={{ fontSize: '0.72rem', color: '#475569', fontWeight: 600, margin: 0 }}>
-                      Alasan Rujukan ke Faskes Lanjutan
+                  {/* Task 1 PHASE 4: replaced textarea with structured reason display */}
+                  <label style={{ fontSize: '0.72rem', color: '#475569', fontWeight: 600, display: 'block', marginBottom: 6 }}>
+                    Alasan Rujukan (Kode Terstruktur)
+                  </label>
+                  {kodeAlasan ? (
+                    <div style={{ padding: '8px 12px', background: '#EFF6FF', border: '1px solid #93C5FD', borderRadius: 6, fontSize: '0.8rem', color: '#0066B3', fontWeight: 600 }}>
+                      {alasanOptions.find(o => o.value === kodeAlasan)?.label || kodeAlasan}
+                      {butirPendukung && (
+                        <div style={{ fontSize: '0.72rem', color: '#334155', fontWeight: 400, marginTop: 3 }}>
+                          Catatan: {butirPendukung}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div style={{ padding: '8px 12px', background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 6, fontSize: '0.78rem', color: '#DC2626', fontWeight: 600 }}>
+                      ⚠ Belum dipilih — kembali ke formulir dan pilih alasan rujukan
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Task 13: Friction Log — shown ONLY when chosen hospital is safeguard-locked */}
+              {targetCandidate?.breakdown?.is_locked_by_safeguard && (
+                <div style={{
+                  marginBottom: 16,
+                  padding: '14px 16px',
+                  background: '#FFF7ED',
+                  border: '2px solid #F97316',
+                  borderLeft: '5px solid #EA580C',
+                  borderRadius: 8,
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 6 }}>
+                    <AlertTriangle size={16} color="#EA580C" style={{ flexShrink: 0 }} />
+                    <strong style={{ fontSize: '0.84rem', color: '#9A3412' }}>
+                      Safeguard Aktif — Justifikasi Klinis Wajib (Friction Log)
+                    </strong>
+                  </div>
+                  <p style={{ fontSize: '0.76rem', color: '#7C2D12', marginBottom: 10, lineHeight: 1.5 }}>
+                    Faskes ini dikunci sistem karena BOR ≥ 85% atau kuota habis.
+                    Sebagai DSS yang menghormati otonomi klinisi, sistem <strong>tidak memblokir</strong> keputusan Anda.
+                    Namun Anda wajib mendokumentasikan justifikasi klinis untuk audit kepatuhan BPJS.
+                    <strong> Jangan cantumkan identitas pasien (PII).</strong>
+                  </p>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                    <label style={{ fontSize: '0.78rem', fontWeight: 700, color: '#9A3412' }}>
+                      Justifikasi Klinis Mengabaikan Safeguard <span style={{ color: '#DC2626' }}>*</span>
                     </label>
-                    <span style={{ fontSize: '0.66rem', color: referralReason.length >= 480 ? '#DC2626' : '#64748B' }}>
-                      {referralReason.length}/500 karakter
+                    <span style={{
+                      fontSize: '0.68rem',
+                      color: frictionLogJustification.trim().length < 10 ? '#DC2626' : '#059669',
+                      fontWeight: 700,
+                    }}>
+                      {frictionLogJustification.length}/1000
+                      {frictionLogJustification.trim().length < 10 ? ' (minimal 10 karakter)' : ' ✓'}
                     </span>
                   </div>
                   <textarea
-                    rows={2}
-                    maxLength={500}
+                    rows={3}
+                    maxLength={1000}
                     className="form-input"
-                    value={referralReason}
-                    onChange={(e) => setReferralReason(e.target.value.slice(0, 500))}
-                    placeholder="Alasan klinis perlunya rujukan ke faskes rujukan tingkat lanjut..."
-                    style={{ fontSize: '0.8rem', padding: '6px 10px', width: '100%', boxSizing: 'border-box', resize: 'vertical' }}
+                    value={frictionLogJustification}
+                    onChange={e => setFrictionLogJustification(e.target.value.slice(0, 1000))}
+                    placeholder="Contoh: Tidak ada faskes alternatif yang tersedia dalam radius 30 km dengan layanan spesialis yang dibutuhkan. Kondisi pasien tidak memungkinkan perjalanan lebih jauh. — (Jangan cantumkan nama/NIK pasien)"
+                    style={{
+                      width: '100%',
+                      fontSize: '0.8rem',
+                      lineHeight: 1.45,
+                      resize: 'vertical',
+                      boxSizing: 'border-box',
+                      borderColor: frictionLogJustification.trim().length < 10 ? '#F97316' : '#86EFAC',
+                      borderWidth: '1.5px',
+                    }}
+                    aria-required="true"
+                    aria-label="Justifikasi klinis mengabaikan safeguard"
                   />
-                  <span style={{ fontSize: '0.66rem', color: '#64748B' }}>
-                    Jelaskan indikasi medis dan pertimbangan klinis perlunya rujukan ke faskes rujukan tingkat lanjut.
-                  </span>
+                  {/* Safeguard lock reason display */}
+                  <div style={{ marginTop: 6, fontSize: '0.72rem', color: '#9A3412', display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <span style={{ fontWeight: 700 }}>Alasan kunci:</span>
+                    <span>{targetCandidate.breakdown?.safeguard_reason || `BOR ${targetCandidate.hospital?.bor?.toFixed(1) ?? '—'}% ≥ 85%`}</span>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Summary of Data to be Persisted */}
               <div style={{ background: '#F8FAFC', padding: 14, borderRadius: 10, border: '1px solid #E2E8F0', marginBottom: 14 }}>
@@ -4820,7 +5096,11 @@ export default function DoctorPortal({
                   <span style={{ color: '#1E293B', fontWeight: 600 }}>{targetCandidate.service?.name || selectedServiceCode}</span>
 
                   <span style={{ color: '#64748B' }}>Alasan Rujukan:</span>
-                  <span style={{ color: '#1E293B', fontWeight: 600 }}>{referralReason || '-'}</span>
+                  <span style={{ color: kodeAlasan ? '#1E293B' : '#DC2626', fontWeight: 600 }}>
+                    {kodeAlasan
+                      ? (alasanOptions.find(o => o.value === kodeAlasan)?.label || kodeAlasan)
+                      : '⚠ Belum dipilih'}
+                  </span>
 
                   <span style={{ color: '#64748B' }}>FKTP Perujuk:</span>
                   <span style={{ color: '#1E293B' }}>{currentFktp?.name} ({selectedFktpCode})</span>
@@ -4879,7 +5159,19 @@ export default function DoctorPortal({
               <button
                 className="btn btn-primary"
                 onClick={handleConfirmReservation}
-                disabled={reserving}
+                disabled={
+                  reserving ||
+                  !kodeAlasan ||
+                  // Task 13: when hospital is safeguard-locked, friction log is mandatory
+                  (targetCandidate?.breakdown?.is_locked_by_safeguard && frictionLogJustification.trim().length < 10)
+                }
+                title={
+                  !kodeAlasan
+                    ? 'Pilih alasan rujukan terlebih dahulu'
+                    : (targetCandidate?.breakdown?.is_locked_by_safeguard && frictionLogJustification.trim().length < 10)
+                      ? 'Isi justifikasi klinis (minimal 10 karakter) sebelum melanjutkan'
+                      : undefined
+                }
               >
                 {actorRole === 'PETUGAS_FKTP' ? <FileText size={16} /> : <Lock size={16} />}
                 <span>

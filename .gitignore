@@ -10,6 +10,10 @@
 **/__pycache__/
 **/*.py[cod]
 **/.venv/
+venv/
+.venv/
+**/.venv/
+**/venv/
 .pytest_cache/
 *.log
 PETA/

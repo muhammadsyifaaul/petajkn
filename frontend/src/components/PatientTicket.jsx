@@ -437,7 +437,7 @@ export default function PatientTicket({ initialReferralData, onNavigateToKiosk, 
               </div>
             </div>
 
-            <div style={{ background: '#F8FAFC', padding: 12, borderRadius: 8, border: '1px solid #E2E8F0', marginBottom: referral.referral_reason ? 10 : 20 }}>
+            <div style={{ background: '#F8FAFC', padding: 12, borderRadius: 8, border: '1px solid #E2E8F0', marginBottom: (referral.kode_alasan || referral.referral_reason) ? 10 : 20 }}>
               <div style={{ fontSize: '0.72rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase' }}>
                 Indikasi Klinis / Catatan
               </div>
@@ -446,14 +446,20 @@ export default function PatientTicket({ initialReferralData, onNavigateToKiosk, 
               </div>
             </div>
 
-            {referral.referral_reason && (
+            {/* Task 1 PHASE 4: show structured kode_alasan; fall back to legacy referral_reason if present */}
+            {(referral.kode_alasan || referral.referral_reason) && (
               <div style={{ background: '#F0F9FF', padding: 12, borderRadius: 8, border: '1px solid #BAE6FD', marginBottom: 20 }}>
                 <div style={{ fontSize: '0.72rem', color: '#0369A1', fontWeight: 700, textTransform: 'uppercase' }}>
                   Alasan Rujukan ke Faskes Lanjutan
                 </div>
                 <div style={{ fontSize: '0.85rem', color: '#0C4A6E', marginTop: 2, fontWeight: 500 }}>
-                  {referral.referral_reason}
+                  {referral.kode_alasan || referral.referral_reason}
                 </div>
+                {referral.butir_pendukung?.catatan_tambahan && (
+                  <div style={{ fontSize: '0.76rem', color: '#334155', marginTop: 4 }}>
+                    Catatan: {referral.butir_pendukung.catatan_tambahan}
+                  </div>
+                )}
               </div>
             )}
 

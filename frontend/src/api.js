@@ -297,3 +297,114 @@ export async function fetchSiranapHospitalDetail(hospitalIdentifier) {
   if (!res.ok) throw new Error('Data SIRANAP rumah sakit tidak ditemukan');
   return res.json();
 }
+
+export async function fetchRiskDashboard({ staleThresholdMinutes } = {}) {
+  const params = new URLSearchParams();
+  if (staleThresholdMinutes !== undefined) {
+    params.append('stale_threshold_minutes', staleThresholdMinutes);
+  }
+  // cache_bust ensures verifiers always see fresh data
+  params.append('cache_bust', Date.now());
+  const res = await fetch(`${API_BASE}/risk/dashboard?${params.toString()}`);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Gagal memuat dashboard sinyal risiko' }));
+    throw new Error(err.detail || 'Gagal memuat dashboard sinyal risiko');
+  }
+  return res.json();
+}
+
+export async function fetchRiskFktpDetail(fktpCode) {
+  const res = await fetch(`${API_BASE}/risk/fktp/${encodeURIComponent(fktpCode)}`);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Detail FKTP tidak ditemukan' }));
+    throw new Error(err.detail || 'Detail FKTP tidak ditemukan');
+  }
+  return res.json();
+}
+
+export async function fetchA1Signals({ fktpCode, limit = 100 } = {}) {
+  const params = new URLSearchParams({ limit: String(limit) });
+  if (fktpCode) params.append('fktp_code', fktpCode);
+  const res = await fetch(`${API_BASE}/risk/a1-signals?${params}`);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Gagal memuat sinyal A1' }));
+    throw new Error(err.detail || 'Gagal memuat sinyal A1');
+  }
+  return res.json();
+}
+
+export async function fetchA1Summary() {
+  const res = await fetch(`${API_BASE}/risk/dashboard/a1-summary`);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Gagal memuat ringkasan A1' }));
+    throw new Error(err.detail || 'Gagal memuat ringkasan A1');
+  }
+  return res.json();
+}
+
+export async function summarizeSignal(signal) {
+  const res = await fetch(`${API_BASE}/risk/summarize`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ signal }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Gagal menghasilkan ringkasan AI' }));
+    throw new Error(err.detail || 'Gagal menghasilkan ringkasan AI');
+  }
+  return res.json();
+}
+
+export async function fetchReferralReasonCodes() {
+  const res = await fetch(`${API_BASE}/referrals/meta/alasan-kode`);
+  if (!res.ok) throw new Error('Gagal mengambil kode alasan rujukan');
+  return res.json(); // { kode_alasan_options: [{value, label, description}] }
+}
+
+export async function explainRank(payload) {
+  // payload matches ExplainRankRequest schema
+  const res = await fetch(`${API_BASE}/referrals/explain-rank`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Gagal menghasilkan penjelasan AI' }));
+    throw new Error(err.detail || 'Gagal menghasilkan penjelasan AI');
+  }
+  return res.json();
+}
+
+export async function nlpDashboardQuery(query) {
+  const res = await fetch(`${API_BASE}/risk/dashboard/nlp-query`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Gagal memproses kueri' }));
+    throw new Error(err.detail || 'Gagal memproses kueri pencarian');
+  }
+  return res.json();
+}
+
+export async function fetchFrictionLogs({ minOverrideCount = 1 } = {}) {
+  const params = new URLSearchParams({ min_override_count: String(minOverrideCount) });
+  const res = await fetch(`${API_BASE}/risk/dashboard/friction-logs?${params}`);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Gagal memuat data friction log' }));
+    throw new Error(err.detail || 'Gagal memuat data friction log audit');
+  }
+  return res.json();
+}
+
+export async function getReferralFhir(referralCode) {
+  const res = await fetch(`${API_BASE}/referrals/${encodeURIComponent(referralCode)}/fhir`, {
+    headers: { 'Accept': 'application/fhir+json' },
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'FHIR resource tidak ditemukan' }));
+    throw new Error(err.detail || 'Gagal mengambil FHIR resource');
+  }
+  return res.json();
+}
